@@ -95,7 +95,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--tag", default="main")
     args = ap.parse_args()
-    drafts = args.drafts.split(",")
+    drafts = [d for d in args.drafts.split(",") if d]
     gammas = [int(g) for g in args.gammas.split(",")]
     tgt, tok, _ = load("target")
     T = HFLM(tgt)
