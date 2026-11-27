@@ -1,0 +1,88 @@
+{
+  "method": "off",
+  "seed": 6305,
+  "smoke": false,
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "huggingface_hub": "0.36.2"
+  },
+  "teacher_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "student_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "trainable_params": 1081344,
+    "init_A_hash": "c2fe6cb274ecf55a9e356864f903be56268d7e8f",
+    "init": "A ~ U(-1/sqrt(d_in), 1/sqrt(d_in)) from torch.Generator(seed), B = 0"
+  },
+  "student_params": 494032768,
+  "teacher_params": null,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "schedule": "constant",
+    "clip": 1.0,
+    "update_tokens": 256,
+    "precision": "fp16 frozen backbone, fp32 adapters, fp16 autocast + GradScaler"
+  },
+  "prompt_schedule": "seeded (6304) permutation per category, choose category with the lower filled fraction of its quota",
+  "quota": {
+    "math": 30000,
+    "short": 10000
+  },
+  "scored": {
+    "math": 30000,
+    "short": 10000
+  },
+  "updates": 157,
+  "skipped_updates": 0,
+  "presentations": 832,
+  "timing": {
+    "student_generation_s": 0.0,
+    "teacher_scoring_s": 47.59695044999921,
+    "student_fwd_bwd_s": 182.77127170500012,
+    "optimizer_s": 1.1413798119995135,
+    "train_total_s": 185.241936205,
+    "merge_s": 0.08990889400001834,
+    "teacher_pool_generation_s": 299.40296706000004
+  },
+  "peak_gpu": {
+    "peak_allocated_gb": 5.219236864,
+    "peak_reserved_gb": 5.280628736
+  },
+  "merge_check": [
+    {
+      "id": "GSM8KTRAIN-0000",
+      "max_abs_logit_diff": 0.1875,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "GSM8KTRAIN-0001",
+      "max_abs_logit_diff": 0.17578125,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "SHORT-train-0000",
+      "max_abs_logit_diff": 0.181640625,
+      "argmax_agree": 1.0
+    },
+    {
+      "id": "SHORT-train-0001",
+      "max_abs_logit_diff": 0.181640625,
+      "argmax_agree": 1.0
+    }
+  ]
+}

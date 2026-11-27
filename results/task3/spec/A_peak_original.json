@@ -1,0 +1,14 @@
+{
+  "draft": "original",
+  "source": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "peak_alloc_gb": 4.228744192,
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "huggingface_hub": "0.36.2"
+  }
+}

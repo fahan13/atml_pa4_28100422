@@ -1,0 +1,8 @@
+{
+  "bank": "student_off_6304",
+  "records": 3459,
+  "prompts": 120,
+  "generation_s": 431.77706132799995,
+  "sampling": "own exact sampler, temperature 1, top-p 1, no top-k, no repetition penalty, max 192 new tokens",
+  "positions": "course recipe: per prompt up to 8/8/16/16 positions from bins [1,16],[17,32],[33,64],[65,192]"
+}

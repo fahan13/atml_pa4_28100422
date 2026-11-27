@@ -1,0 +1,43 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795744914.758990     175 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[baseline] wiki 16.108 c4 14.962 hs 0.6940 (n=2000) sparsity 0.0000 bytes 3,087,428,608 compress 0s eval 180s
+[mag_s25] wiki 21.331 c4 17.987 hs 0.5879 (n=512) sparsity 0.2500 bytes 2,596,105,216 compress 107s eval 59s
+[mag_s50] wiki 127.793 c4 102.453 hs 0.4005 (n=2000) sparsity 0.5000 bytes 1,941,007,360 compress 106s eval 172s
+[mag_s75] wiki 1589537.092 c4 1218088.983 hs 0.2832 (n=512) sparsity 0.7500 bytes 1,285,909,504 compress 106s eval 56s
+[wanda_s25] wiki 16.541 c4 15.384 hs 0.5957 (n=512) sparsity 0.2500 bytes 2,596,105,216 compress 106s eval 59s
+[wanda_s50] wiki 25.417 c4 21.116 hs 0.5790 (n=2000) sparsity 0.5000 bytes 1,941,007,360 compress 106s eval 171s
+[wanda_s75] wiki 2954.122 c4 1440.963 hs 0.3027 (n=512) sparsity 0.7500 bytes 1,285,909,504 compress 106s eval 55s
+[wanda_24] wiki 67.175 c4 51.342 hs 0.4297 (n=512) sparsity 0.5000 bytes 1,941,007,360 compress 112s eval 57s
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795746687.491883     262 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+p3 s=0.5 owl_lod lam=0.04 dev_nll 2.8237 (uniform 2.8387)
+p3 s=0.5 owl_lod lam=0.08 dev_nll 2.8208 (uniform 2.8387)
+p3 s=0.5 owl_lod lam=0.12 dev_nll 2.8275 (uniform 2.8387)
+p3 s=0.5 owl_lod lam=0.16 dev_nll 2.8397 (uniform 2.8387)
+p3 s=0.5 owl_lod lam=0.2 dev_nll 2.8618 (uniform 2.8387)
+p3 s=0.5 owl_lod lam=0.24 dev_nll 2.8953 (uniform 2.8387)
+p3 s=0.5 block_dnll lam=0.04 dev_nll 2.8258 (uniform 2.8387)
+p3 s=0.5 block_dnll lam=0.08 dev_nll 2.8235 (uniform 2.8387)
+p3 s=0.5 block_dnll lam=0.12 dev_nll 2.8281 (uniform 2.8387)
+p3 s=0.5 block_dnll lam=0.16 dev_nll 2.8377 (uniform 2.8387)
+p3 s=0.5 block_dnll lam=0.2 dev_nll 2.8477 (uniform 2.8387)
+p3 s=0.5 block_dnll lam=0.24 dev_nll 2.8573 (uniform 2.8387)
+p3 s=0.75 owl_lod lam=0.04 dev_nll 6.3961 (uniform 7.1159)
+p3 s=0.75 owl_lod lam=0.08 dev_nll 5.6136 (uniform 7.1159)
+p3 s=0.75 owl_lod lam=0.12 dev_nll 5.3223 (uniform 7.1159)
+p3 s=0.75 owl_lod lam=0.16 dev_nll 5.1805 (uniform 7.1159)
+p3 s=0.75 owl_lod lam=0.2 dev_nll 5.0922 (uniform 7.1159)
+p3 s=0.75 owl_lod lam=0.24 dev_nll 5.1526 (uniform 7.1159)
+p3 s=0.75 block_dnll lam=0.04 dev_nll 6.1202 (uniform 7.1159)
+p3 s=0.75 block_dnll lam=0.08 dev_nll 5.4184 (uniform 7.1159)
+p3 s=0.75 block_dnll lam=0.12 dev_nll 5.2160 (uniform 7.1159)
+p3 s=0.75 block_dnll lam=0.16 dev_nll 5.1285 (uniform 7.1159)
+p3 s=0.75 block_dnll lam=0.2 dev_nll 5.1113 (uniform 7.1159)
+p3 s=0.75 block_dnll lam=0.24 dev_nll 5.1747 (uniform 7.1159)
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795748386.219520     356 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[p3_s50] wiki 24.623 c4 20.615 hs 0.5730 (n=2000) sparsity 0.5000 bytes 1,941,007,360 compress 105s eval 169s
+[p3_s75] wiki 211.516 c4 171.537 hs 0.3496 (n=512) sparsity 0.7500 bytes 1,285,909,504 compress 107s eval 56s

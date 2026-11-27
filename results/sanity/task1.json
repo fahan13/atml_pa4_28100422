@@ -1,0 +1,33 @@
+{
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "inventory": {
+    "eligible_params": 1310195712,
+    "other_params": 233518592,
+    "unique_params": 1543714304,
+    "eligible_matrices": 196,
+    "tied": [
+      [
+        "model.embed_tokens.weight",
+        "lm_head.weight"
+      ]
+    ],
+    "other_bytes_fp16": 467037184,
+    "dense_fp16_bytes": 3087428608
+  },
+  "eligible_matrices_expected": 196,
+  "baseline_logits_finite": true,
+  "layerwise_vs_model_last_block": {
+    "max_abs": 6.125,
+    "max_ref": 363.5,
+    "rel_fro": 0.0020145480521023273,
+    "note": "FP16 block outputs; differences come from batch size and SDPA mask path"
+  },
+  "awq_rescale_only": {
+    "max_abs_logit_diff": 0.18896484375,
+    "max_abs_logit": 34.125,
+    "argmax_agreement": 0.9951171875,
+    "rel_fro": 0.001691591925919056,
+    "note": "scales folded in FP16 without rounding to the low-bit grid"
+  },
+  "restore_exact": true
+}

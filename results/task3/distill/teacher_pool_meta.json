@@ -1,0 +1,12 @@
+{
+  "teacher_generation_s": 299.40296706000004,
+  "responses": 800,
+  "tokens": 94313,
+  "cap_hits": 453,
+  "sampling": "temperature 1, top-p 1, top-k off, repetition penalty 1.0",
+  "batch": 16,
+  "peak": {
+    "peak_allocated_gb": 4.37073408,
+    "peak_reserved_gb": 4.462739456
+  }
+}

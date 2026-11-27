@@ -1,0 +1,28 @@
+{
+  "model": "off_6304",
+  "source": "/kaggle/working/repo/outputs/task3/merged/off_6304",
+  "accuracy": {
+    "math": {
+      "n": 120,
+      "accuracy": 0.25,
+      "truncated": 0.11666666666666667,
+      "extracted": 1.0
+    },
+    "familiar": {
+      "n": 60,
+      "accuracy": 0.35,
+      "truncated": 0.2833333333333333,
+      "extracted": 1.0,
+      "contains": 0.9666666666666667
+    },
+    "shifted": {
+      "n": 60,
+      "accuracy": 0.85,
+      "truncated": 0.016666666666666666,
+      "extracted": 1.0,
+      "contains": 0.9666666666666667
+    }
+  },
+  "time_s": 117.9220843990006,
+  "sampling": "temperature 1, top-p 1, no top-k, no repetition penalty; caps math 512 / short 32"
+}

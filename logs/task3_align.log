@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795754593.801211     541 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+done /kaggle/working/repo/results/task3/banks/exact_spec_original_gamma4.jsonl.gz
+done /kaggle/working/repo/results/task3/banks/original_draft.jsonl.gz
+done /kaggle/working/repo/results/task3/banks/student_off_6304.jsonl.gz
+done /kaggle/working/repo/results/task3/banks/student_off_6305.jsonl.gz
+done /kaggle/working/repo/results/task3/banks/student_on_6304.jsonl.gz
+done /kaggle/working/repo/results/task3/banks/student_on_6305.jsonl.gz
+done /kaggle/working/repo/results/task3/banks/teacher.jsonl.gz

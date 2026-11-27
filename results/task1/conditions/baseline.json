@@ -1,0 +1,93 @@
+{
+  "condition": "baseline",
+  "kind": "dense",
+  "seed": 6304,
+  "wikitext2": {
+    "N": 50000,
+    "mean_nll": 2.7792930547315984,
+    "ppl": 16.107629709402612,
+    "windows": 437,
+    "finite": true
+  },
+  "c4_val": {
+    "N": 50000,
+    "mean_nll": 2.7055088243413214,
+    "ppl": 14.961927747047222,
+    "windows": 177,
+    "finite": true
+  },
+  "dev_nll": {
+    "N": 16352,
+    "mean_nll": 2.5267618518986112,
+    "ppl": 12.51292176916492
+  },
+  "hellaswag": {
+    "n": 2000,
+    "acc": 0.5045,
+    "acc_norm": 0.694
+  },
+  "storage": {
+    "eligible_bytes": 2620391424,
+    "eligible_numel": 1310195712,
+    "nominal_bits_per_weight": 16.0,
+    "other_bytes_fp16": 467037184,
+    "total_bytes": 3087428608,
+    "dense_fp16_total_bytes": 3087428608,
+    "effective_nonzero_eligible": 1310192798,
+    "achieved_sparsity": 2.224095204450549e-06,
+    "format": "dense FP16"
+  },
+  "compress_time_s": 1.682100003108644e-05,
+  "compress_timing": {},
+  "eval_time_s": 180.12107210700003,
+  "peak_gpu_compress": {
+    "peak_allocated_gb": 3.08742912,
+    "peak_reserved_gb": 3.107979264
+  },
+  "peak_gpu_eval": {
+    "peak_allocated_gb": 3.879727104,
+    "peak_reserved_gb": 4.143972352
+  },
+  "latency": {
+    "prefill_512_s": {
+      "mean": 0.11701991300005829,
+      "std": 0.0017200916773622693,
+      "median": 0.11620069300010982,
+      "min": 0.11516874499989171,
+      "max": 0.11885894200008806,
+      "n": 5
+    },
+    "prefill_512_peak_alloc_gb": 3.161237504,
+    "prefill_2048_s": {
+      "mean": 0.7508175800000118,
+      "std": 0.0027262073578344526,
+      "median": 0.7516865009999947,
+      "min": 0.7461493099999643,
+      "max": 0.7529811439999321,
+      "n": 5
+    },
+    "prefill_2048_peak_alloc_gb": 3.706277888,
+    "decode_64_s": {
+      "mean": 2.3195732498000323,
+      "std": 0.02896181301934875,
+      "median": 2.330757724000023,
+      "min": 2.2688981440001044,
+      "max": 2.341431322000062,
+      "n": 5
+    },
+    "decode_ms_per_token": 36.24333202812551,
+    "decode_peak_alloc_gb": 3.161237504,
+    "protocol": {
+      "batch": 1,
+      "reps": 5,
+      "warmup": 2,
+      "unit": "seconds, cuda-synchronized",
+      "decode": "greedy, 64 tokens after an untimed 512-token prefill",
+      "prefill_logits": "last position only (logits_to_keep=1)",
+      "execution": "dense FP16 (zeros / dequantized weights stored as FP16; no sparse or low-bit kernel)"
+    }
+  },
+  "allocation": null,
+  "awq_alphas": null,
+  "per_proj": []
+}

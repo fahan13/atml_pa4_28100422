@@ -1,0 +1,63 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795744996.881889     190 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+exact_spec_original_gamma4 20 / 120
+exact_spec_original_gamma4 40 / 120
+exact_spec_original_gamma4 60 / 120
+exact_spec_original_gamma4 80 / 120
+exact_spec_original_gamma4 100 / 120
+exact_spec_original_gamma4 120 / 120
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795745628.958071     247 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[on_6304] presentations 100 math 3632 short 1163 updates 18 elapsed 262s
+[on_6304] presentations 200 math 7253 short 2401 updates 37 elapsed 529s
+[on_6304] presentations 300 math 10860 short 3580 updates 56 elapsed 792s
+[on_6304] presentations 400 math 14091 short 4712 updates 73 elapsed 1035s
+[on_6304] presentations 500 math 17768 short 5866 updates 92 elapsed 1299s
+[on_6304] presentations 600 math 21428 short 7095 updates 111 elapsed 1564s
+[on_6304] presentations 700 math 25056 short 8345 updates 130 elapsed 1832s
+[on_6304] presentations 800 math 28906 short 9609 updates 150 elapsed 2107s
+[on_6304] done: updates 157 presentations 836 train 2193s
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795747842.969062     375 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[on_6305] presentations 100 math 3847 short 1232 updates 19 elapsed 271s
+[on_6305] presentations 200 math 7678 short 2511 updates 39 elapsed 543s
+[on_6305] presentations 300 math 11220 short 3706 updates 58 elapsed 796s
+[on_6305] presentations 400 math 14817 short 4901 updates 77 elapsed 1051s
+[on_6305] presentations 500 math 18473 short 6156 updates 96 elapsed 1313s
+[on_6305] presentations 600 math 22191 short 7355 updates 115 elapsed 1574s
+[on_6305] presentations 700 math 25783 short 8558 updates 134 elapsed 1829s
+[on_6305] presentations 800 math 29022 short 9618 updates 150 elapsed 2058s
+[on_6305] done: updates 157 presentations 839 train 2138s
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795750002.901722     432 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+student_on_6304 20 / 120
+student_on_6304 40 / 120
+student_on_6304 60 / 120
+student_on_6304 80 / 120
+student_on_6304 100 / 120
+student_on_6304 120 / 120
+student_on_6305 20 / 120
+student_on_6305 40 / 120
+student_on_6305 60 / 120
+student_on_6305 80 / 120
+student_on_6305 100 / 120
+student_on_6305 120 / 120
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795750840.536738     187 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[spec on_6304] 20/120
+[spec on_6304] 40/120
+[spec on_6304] 60/120
+[spec on_6304] 80/120
+[spec on_6304] 100/120
+[spec on_6304] 120/120
+[spec on_6305] 20/120
+[spec on_6305] 40/120
+[spec on_6305] 60/120
+[spec on_6305] 80/120
+[spec on_6305] 100/120
+[spec on_6305] 120/120

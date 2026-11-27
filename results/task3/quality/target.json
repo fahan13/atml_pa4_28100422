@@ -1,0 +1,28 @@
+{
+  "model": "target",
+  "source": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "accuracy": {
+    "math": {
+      "n": 120,
+      "accuracy": 0.6583333333333333,
+      "truncated": 0.09166666666666666,
+      "extracted": 1.0
+    },
+    "familiar": {
+      "n": 60,
+      "accuracy": 0.35,
+      "truncated": 0.21666666666666667,
+      "extracted": 1.0,
+      "contains": 0.9666666666666667
+    },
+    "shifted": {
+      "n": 60,
+      "accuracy": 0.6833333333333333,
+      "truncated": 0.08333333333333333,
+      "extracted": 1.0,
+      "contains": 1.0
+    }
+  },
+  "time_s": 166.0315941959998,
+  "sampling": "temperature 1, top-p 1, no top-k, no repetition penalty; caps math 512 / short 32"
+}

@@ -1,0 +1,14 @@
+{
+  "draft": "on_6305",
+  "source": "/kaggle/working/repo/outputs/task3/merged/on_6305",
+  "peak_alloc_gb": 4.228768768,
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "1",
+    "huggingface_hub": "0.36.2"
+  }
+}
