@@ -39,7 +39,7 @@ def compress(name: str, model, calib, shp) -> tuple[dict, str]:
     if name.startswith("q3_"):
         sel = load_json(f"{OUT}/selection/{name}.json")
         info = methods.compress_quant(model, calib, sel["bits"], awq=True)
-        info["allocation"] = {k: sel[k] for k in ("measure", "bits", "budget_bytes")}
+        info["allocation"] = {k: sel[k] for k in ("measure", "unit", "bits", "budget_bytes")}
         return info, "quant"
     raise KeyError(name)
 
@@ -64,7 +64,11 @@ def run_condition(name, model, tok, snap, data, shp, inv, args) -> dict:
     st["total_bytes"] = st["eligible_bytes"] + inv["other_bytes_fp16"]
     st["dense_fp16_total_bytes"] = inv["dense_fp16_bytes"]
     st["effective_nonzero_eligible"] = nnz
-    st["achieved_sparsity"] = 1 - nnz / inv["eligible_params"]
+    if kind == "quant":
+        st["zero_fraction_after_rounding"] = 1 - nnz / inv["eligible_params"]
+        st["achieved_sparsity"] = 0.0
+    else:
+        st["achieved_sparsity"] = 1 - nnz / inv["eligible_params"]
     st["format"] = {"dense": "dense FP16", "sparse": "1 mask bit per eligible weight + FP16 per nonzero, byte-aligned per matrix",
                     "quant": "bit-packed b-bit codes, per group of 128 input columns: FP16 scale + uint8 zero-point"}[kind]
     if torch.cuda.is_available():

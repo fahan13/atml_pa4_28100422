@@ -15,7 +15,7 @@ from task1_compress.model import ELIGIBLE, load_model, proj_module, restore, res
 from task1_compress.prune import magnitude_score, row_mask, wanda_score
 
 OUT = "results/task1/selection"
-LAMBDAS = [0.04, 0.08, 0.12, 0.16]
+LAMBDAS = [0.04, 0.08, 0.12, 0.16, 0.20, 0.24]
 OWL_M = 5.0
 BITS = [2, 3, 4, 8]
 S_MIN, S_MAX = 0.10, 0.85
@@ -198,40 +198,64 @@ def run_q3(model, snap, calib, dev, probe_ids) -> None:
             restore_layer(model, snap, l)
     T["probe_s"] = t()
     shp = methods.shapes(model)
-    layer_bytes = [[sum(methods.packed_quant_bytes(d["rows"], d["cols"], b) for d in shp if d["layer"] == l) for b in BITS]
-                   for l in range(nl)]
+    G = list(methods.AWQ_ORDER)
+    gerr = {b: [{g: 0.0 for g in G} for _ in range(nl)] for b in BITS}
+    for r in st["per_proj"]:
+        gerr[r["bits"]][r["layer"]][PROJ_GROUP[r["proj"]]] += r["rel_out_err"]
+    gbytes = [{g: [sum(methods.packed_quant_bytes(d["rows"], d["cols"], b) for d in shp
+                       if d["layer"] == l and PROJ_GROUP[d["proj"]] == g) for b in BITS] for g in G} for l in range(nl)]
+    lbytes = [[sum(gbytes[l][g][j] for g in G) for j in range(len(BITS))] for l in range(nl)]
+    designs = {
+        "block_dnll": ("block", lambda l, g, b: dnll[b][l]),
+        "group_dnll_share": ("group", lambda l, g, b: dnll[b][l] * gerr[b][l][g] / max(sum(gerr[b][l].values()), 1e-12)),
+        "group_local_err": ("group", lambda l, g, b: gerr[b][l][g]),
+    }
     t = Timer()
     for ref in (4, 3):
         budget = methods.quant_bytes_for_bits(shp, [ref] * nl)
         cands = []
-        for measure, val in (("block_dnll", dnll), ("local_rel_err", st["local_err"])):
-            values = [[val[b][l] for b in BITS] for l in range(nl)]
-            pick = mckp(values, layer_bytes, budget)
-            bits = [BITS[j] for j in pick]
+        for measure, (unit, fn) in designs.items():
+            if unit == "block":
+                pick = mckp([[fn(l, None, b) for b in BITS] for l in range(nl)], lbytes, budget)
+                bits = [BITS[j] for j in pick]
+                pred = sum(fn(l, None, BITS[j]) for l, j in enumerate(pick))
+            else:
+                units = [(l, g) for l in range(nl) for g in G]
+                pick = mckp([[fn(l, g, b) for b in BITS] for l, g in units],
+                            [gbytes[l][g] for l, g in units], budget)
+                bits = [{g: BITS[pick[l * len(G) + i]] for i, g in enumerate(G)} for l in range(nl)]
+                pred = sum(fn(l, g, BITS[j]) for (l, g), j in zip(units, pick))
             used = methods.quant_bytes_for_bits(shp, bits)
             assert used <= budget
+            flat = [methods.gbits(bl, g) for bl in bits for g in G]
+            uniform = all(x == ref for x in flat)
             restore(model, snap)
-            methods.compress_quant(model, calib, bits, awq=True, fixed_alphas=[st["alphas"][b][l] for l, b in enumerate(bits)])
+            fa = [{g: st["alphas"][methods.gbits(bits[l], g)][l][g] for g in G} for l in range(nl)]
+            methods.compress_quant(model, calib, bits, awq=True, fixed_alphas=fa)
             d = sequence_nll(model, dev)["mean_nll"]
-            cands.append({"measure": measure, "bits": bits, "eligible_bytes": used, "dev_nll": d,
-                          "predicted_sum": float(sum(values[l][j] for l, j in enumerate(pick)))})
-            print(f"q3 int{ref} {measure} bits {bits} bytes {used:,}/{budget:,} dev_nll {d:.4f}", flush=True)
+            hist = {b: flat.count(b) for b in BITS}
+            cands.append({"measure": measure, "unit": unit, "bits": bits, "eligible_bytes": used, "dev_nll": d,
+                          "uniform": uniform, "bit_histogram_groups": hist, "predicted_sum": float(pred)})
+            print(f"q3 int{ref} {measure} unit={unit} hist {hist} bytes {used:,}/{budget:,} dev_nll {d:.4f}", flush=True)
         restore(model, snap)
         methods.compress_quant(model, calib, [ref] * nl, awq=True, fixed_alphas=st["alphas"][ref])
         uni = sequence_nll(model, dev)["mean_nll"]
-        best = min(cands, key=lambda c: c["dev_nll"])
+        pool = [c for c in cands if not c["uniform"]] or cands
+        best = min(pool, key=lambda c: c["dev_nll"])
         save_json(f"{OUT}/q3_int{ref}.json", {
-            "measure": best["measure"], "bits": best["bits"], "budget_bytes": budget, "eligible_bytes": best["eligible_bytes"],
-            "dev_nll": best["dev_nll"], "uniform_awq_dev_nll": uni, "candidates": cands, "allowed_bits": BITS,
-            "rule": "multiple-choice knapsack (exact DP in units of the gcd of all block costs and the budget) minimising the summed block "
-                    "sensitivity subject to eligible packed bytes <= uniform AWQ budget; unit = transformer block; "
-                    "choose lowest development NLL",
-            "sensitivity": {"block_dnll": dnll, "local_rel_err": st["local_err"], "probe_base_nll": base,
+            "measure": best["measure"], "unit": best["unit"], "bits": best["bits"], "budget_bytes": budget,
+            "eligible_bytes": best["eligible_bytes"], "dev_nll": best["dev_nll"], "uniform_awq_dev_nll": uni,
+            "candidates": cands, "allowed_bits": BITS, "all_candidates_uniform": all(c["uniform"] for c in cands),
+            "rule": "multiple-choice knapsack (exact DP in units of the gcd of all unit costs and the budget) minimising "
+                    "the summed unit sensitivity subject to eligible packed bytes <= uniform AWQ budget; candidates: "
+                    "block unit with block dNLL, AWQ-group unit with block dNLL split by local-error share, AWQ-group "
+                    "unit with local relative error; choose the lowest development NLL among non-uniform allocations",
+            "sensitivity": {"block_dnll": dnll, "group_local_err": gerr, "probe_base_nll": base,
                             "probe": "AWQ quantisation of one block only at b bits, mean NLL on the calibration sequences"}})
     T["candidates_s"] = t()
     restore(model, snap)
     save_json(f"{OUT}/q3_diagnostics.json", {"per_projection": st["per_proj"], "alphas": st["alphas"], "timing": T,
-                                             "layer_bytes": layer_bytes})
+                                             "group_bytes": gbytes})
 
 
 def main() -> None:

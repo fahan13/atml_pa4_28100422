@@ -145,7 +145,11 @@ def apply_scaled(layer, group: str, absmean, alpha: float) -> dict:
 AWQ_ORDER = ("qkv", "o", "gateup", "down")
 
 
-def awq_layer(layer, absmeans: dict, alphas: dict, bits: int | None) -> dict:
+def gbits(spec, group: str):
+    return spec if (spec is None or isinstance(spec, int)) else spec[group]
+
+
+def awq_layer(layer, absmeans: dict, alphas: dict, bits) -> dict:
     orig = {p: proj_module(layer, p).weight.data.float().clone() for p in ELIGIBLE}
     col, row = {}, {}
     for g in AWQ_ORDER:
@@ -156,7 +160,8 @@ def awq_layer(layer, absmeans: dict, alphas: dict, bits: int | None) -> dict:
     for p in ELIGIBLE:
         m = proj_module(layer, p)
         W = m.weight.data.float()
-        Wq = fake_quant(W, bits) if bits else W
+        b = gbits(bits, PROJ_GROUP[p])
+        Wq = fake_quant(W, b) if b else W
         m.weight.data.copy_(Wq.half())
         E = m.weight.data.float() / col[p].view(1, -1)
         if p in row:
@@ -176,13 +181,13 @@ def compress_quant(model, calib_ids, bits_per_layer: list[int], awq: bool, batch
             if fixed_alphas is not None:
                 la = fixed_alphas[li]
             else:
-                la = {g: awq_search(layer, g, stats, b)["alpha"] for g in AWQ_ORDER}
+                la = {g: awq_search(layer, g, stats, gbits(b, g))["alpha"] for g in AWQ_ORDER}
             eff = awq_layer(layer, {g: stats[g].absmean for g in AWQ_ORDER}, la, None if rescale_only else b)
             for p in ELIGIBLE:
                 E, W = eff[p]
                 G = stats[PROJ_GROUP[p]].gram
-                rec.append({"name": name_of[(li, p)], "layer": li, "proj": p, "bits": b, "rows": W.shape[0],
-                            "cols": W.shape[1], "rel_out_err": float(out_err(E - W, G) / out_energy(W, G)),
+                rec.append({"name": name_of[(li, p)], "layer": li, "proj": p, "bits": gbits(b, PROJ_GROUP[p]),
+                            "rows": W.shape[0], "cols": W.shape[1], "rel_out_err": float(out_err(E - W, G) / out_energy(W, G)),
                             "alpha": la[PROJ_GROUP[p]]})
             alphas.append(la)
         else:
@@ -216,5 +221,6 @@ def eligible_storage(per_proj: list[dict], kind: str) -> dict:
     return out
 
 
-def quant_bytes_for_bits(shp: list[dict], bits_per_layer: list[int]) -> int:
-    return sum(packed_quant_bytes(d["rows"], d["cols"], bits_per_layer[d["layer"]]) for d in shp)
+def quant_bytes_for_bits(shp: list[dict], bits_per_layer: list) -> int:
+    return sum(packed_quant_bytes(d["rows"], d["cols"], gbits(bits_per_layer[d["layer"]], PROJ_GROUP[d["proj"]]))
+               for d in shp)

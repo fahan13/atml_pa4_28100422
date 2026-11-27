@@ -34,12 +34,17 @@ def main() -> None:
     last = model.model.layers[-1]
     pos = torch.arange(x.shape[1], device=x.device).unsqueeze(0)
     full_last = orig(last, hs, model.model.rotary_emb(hs, pos), pos)
-    out["layerwise_vs_model_last_block_max_abs"] = float((torch.cat(cap) - full_last).abs().max())
+    lw = torch.cat(cap).float()
+    fl = full_last.float()
+    out["layerwise_vs_model_last_block"] = {"max_abs": float((lw - fl).abs().max()), "max_ref": float(fl.abs().max()),
+                                           "rel_fro": float((lw - fl).norm() / fl.norm()),
+                                           "note": "FP16 block outputs; differences come from batch size and SDPA mask path"}
     snap = snapshot(model)
     methods.compress_quant(model, calib, [4] * 28, awq=True, rescale_only=True)
     resc = model(x, use_cache=False).logits.float()
     out["awq_rescale_only"] = {"max_abs_logit_diff": float((resc - ref).abs().max()), "max_abs_logit": float(ref.abs().max()),
                                "argmax_agreement": float((resc.argmax(-1) == ref.argmax(-1)).float().mean()),
+                               "rel_fro": float((resc - ref).norm() / ref.norm()),
                                "note": "scales folded in FP16 without rounding to the low-bit grid"}
     restore(model, snap)
     again = model(x, use_cache=False).logits.float()
