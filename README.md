@@ -33,6 +33,8 @@ logs/            console logs of every run
 ```
 
 Model weights and other large outputs go to `outputs/` and are not committed. Raw datasets are not committed.
+The final MQAR checkpoints (`outputs/task2/ckpt/*.pt`, 42 files), the Task 3 LoRA adapters and merged drafts
+(`outputs/task3/`) are preserved in the outputs of the Kaggle notebooks that produced them.
 
 ## 2. Environment and data
 

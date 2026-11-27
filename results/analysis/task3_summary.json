@@ -603,6 +603,428 @@
         "peak_gb": 4.228768768
       }
     },
+    "by_workload": {
+      "original_g2_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.720504009163803,
+        "tps_ratio": 0.7991724340510814,
+        "passes_per_tok": 0.46370419965937926
+      },
+      "original_g2_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.8214223309453084,
+        "tps_ratio": 0.9863408239682397,
+        "passes_per_tok": 0.38427283653846156
+      },
+      "original_g2_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.7220779220779221,
+        "tps_ratio": 0.7760890230443777,
+        "passes_per_tok": 0.459970063942854
+      },
+      "original_g2_length_1-16": {
+        "n": 88,
+        "acc_over_prop": 0.827354260089686,
+        "tps_ratio": 0.7397543305861849,
+        "passes_per_tok": 0.47156487767283223
+      },
+      "original_g2_length_17-32": {
+        "n": 11,
+        "acc_over_prop": 0.7361111111111112,
+        "tps_ratio": 0.9032645552858736,
+        "passes_per_tok": 0.4311976900719295
+      },
+      "original_g2_length_33-63": {
+        "n": 12,
+        "acc_over_prop": 0.6830357142857143,
+        "tps_ratio": 0.8747070739889012,
+        "passes_per_tok": 0.4358176978957436
+      },
+      "original_g2_length_64 (cap)": {
+        "n": 129,
+        "acc_over_prop": 0.8075447570332481,
+        "tps_ratio": 0.9821135570509119,
+        "passes_per_tok": 0.38808139534883723
+      },
+      "original_g4_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.5837236533957846,
+        "tps_ratio": 0.6791110686906077,
+        "passes_per_tok": 0.3825574723790719
+      },
+      "original_g4_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.7396742671009772,
+        "tps_ratio": 0.9125743258841648,
+        "passes_per_tok": 0.26080729166666666
+      },
+      "original_g4_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.6007866273352999,
+        "tps_ratio": 0.7107764470044653,
+        "passes_per_tok": 0.35721707577099726
+      },
+      "original_g4_length_1-16": {
+        "n": 78,
+        "acc_over_prop": 0.7781954887218046,
+        "tps_ratio": 0.6676272596919238,
+        "passes_per_tok": 0.39002907704830786
+      },
+      "original_g4_length_17-32": {
+        "n": 19,
+        "acc_over_prop": 0.5373376623376623,
+        "tps_ratio": 0.7023545546637053,
+        "passes_per_tok": 0.34137101568635836
+      },
+      "original_g4_length_33-63": {
+        "n": 11,
+        "acc_over_prop": 0.5169230769230769,
+        "tps_ratio": 0.7293896571888958,
+        "passes_per_tok": 0.3375027801086668
+      },
+      "original_g4_length_64 (cap)": {
+        "n": 132,
+        "acc_over_prop": 0.7212276214833759,
+        "tps_ratio": 0.9018746819420853,
+        "passes_per_tok": 0.265625
+      },
+      "off_6304_g2_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.8343483556638246,
+        "tps_ratio": 0.8480652366178233,
+        "passes_per_tok": 0.43639540113030845
+      },
+      "off_6304_g2_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.8182291666666667,
+        "tps_ratio": 0.9844160131254802,
+        "passes_per_tok": 0.3853987949346405
+      },
+      "off_6304_g2_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.7419354838709677,
+        "tps_ratio": 0.7568899920760964,
+        "passes_per_tok": 0.46770400907385185
+      },
+      "off_6304_g2_length_1-16": {
+        "n": 87,
+        "acc_over_prop": 0.8472222222222222,
+        "tps_ratio": 0.7357816364446073,
+        "passes_per_tok": 0.47044622044622036
+      },
+      "off_6304_g2_length_17-32": {
+        "n": 20,
+        "acc_over_prop": 0.8212435233160622,
+        "tps_ratio": 0.9481127008616211,
+        "passes_per_tok": 0.401760704280118
+      },
+      "off_6304_g2_length_33-63": {
+        "n": 2,
+        "acc_over_prop": 0.7073170731707317,
+        "tps_ratio": 0.8918929749328298,
+        "passes_per_tok": 0.42114236999147486
+      },
+      "off_6304_g2_length_64 (cap)": {
+        "n": 131,
+        "acc_over_prop": 0.8117498420720152,
+        "tps_ratio": 0.9832489863056093,
+        "passes_per_tok": 0.3869274809160305
+      },
+      "off_6304_g4_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.7323162274618585,
+        "tps_ratio": 0.7526578326957137,
+        "passes_per_tok": 0.3524818179949058
+      },
+      "off_6304_g4_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.7553852253204705,
+        "tps_ratio": 0.9219756653336784,
+        "passes_per_tok": 0.2557291666666667
+      },
+      "off_6304_g4_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.6014558689717925,
+        "tps_ratio": 0.6870741494355423,
+        "passes_per_tok": 0.39353358368651414
+      },
+      "off_6304_g4_length_1-16": {
+        "n": 77,
+        "acc_over_prop": 0.8214285714285714,
+        "tps_ratio": 0.6478591005058069,
+        "passes_per_tok": 0.4178113012528597
+      },
+      "off_6304_g4_length_17-32": {
+        "n": 14,
+        "acc_over_prop": 0.6666666666666666,
+        "tps_ratio": 0.8158267904060766,
+        "passes_per_tok": 0.2900493755756913
+      },
+      "off_6304_g4_length_33-63": {
+        "n": 16,
+        "acc_over_prop": 0.6529850746268657,
+        "tps_ratio": 0.8104841356819683,
+        "passes_per_tok": 0.2918367278972078
+      },
+      "off_6304_g4_length_64 (cap)": {
+        "n": 133,
+        "acc_over_prop": 0.7409454374412041,
+        "tps_ratio": 0.914334752398691,
+        "passes_per_tok": 0.25975093984962405
+      },
+      "off_6305_g2_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.8304498269896193,
+        "tps_ratio": 0.8643925190788829,
+        "passes_per_tok": 0.43654178816509753
+      },
+      "off_6305_g2_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.8153979238754325,
+        "tps_ratio": 0.9859036759020698,
+        "passes_per_tok": 0.3853987949346405
+      },
+      "off_6305_g2_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.7138888888888889,
+        "tps_ratio": 0.7629270289815611,
+        "passes_per_tok": 0.4711457783254121
+      },
+      "off_6305_g2_length_1-16": {
+        "n": 83,
+        "acc_over_prop": 0.8494897959183674,
+        "tps_ratio": 0.7385701825293234,
+        "passes_per_tok": 0.4733211567548917
+      },
+      "off_6305_g2_length_17-32": {
+        "n": 21,
+        "acc_over_prop": 0.7948113207547169,
+        "tps_ratio": 0.9509055588805121,
+        "passes_per_tok": 0.4095887718657038
+      },
+      "off_6305_g2_length_33-63": {
+        "n": 5,
+        "acc_over_prop": 0.7819148936170213,
+        "tps_ratio": 0.9587480710450137,
+        "passes_per_tok": 0.3956678323503314
+      },
+      "off_6305_g2_length_64 (cap)": {
+        "n": 131,
+        "acc_over_prop": 0.8062234794908062,
+        "tps_ratio": 0.9840067882195153,
+        "passes_per_tok": 0.3881202290076336
+      },
+      "off_6305_g4_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.7728253055355859,
+        "tps_ratio": 0.7711142932853204,
+        "passes_per_tok": 0.3474285737089929
+      },
+      "off_6305_g4_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.7481296758104738,
+        "tps_ratio": 0.9184513123026006,
+        "passes_per_tok": 0.2578125
+      },
+      "off_6305_g4_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.5871478873239436,
+        "tps_ratio": 0.6892123810668119,
+        "passes_per_tok": 0.38770182281875165
+      },
+      "off_6305_g4_length_1-16": {
+        "n": 77,
+        "acc_over_prop": 0.853448275862069,
+        "tps_ratio": 0.6631270224544702,
+        "passes_per_tok": 0.40845258637466425
+      },
+      "off_6305_g4_length_17-32": {
+        "n": 16,
+        "acc_over_prop": 0.6202830188679245,
+        "tps_ratio": 0.7769664236584565,
+        "passes_per_tok": 0.31108435159325254
+      },
+      "off_6305_g4_length_33-63": {
+        "n": 14,
+        "acc_over_prop": 0.6896067415730337,
+        "tps_ratio": 0.8544022669629986,
+        "passes_per_tok": 0.2806875010945348
+      },
+      "off_6305_g4_length_64 (cap)": {
+        "n": 133,
+        "acc_over_prop": 0.7362508776035572,
+        "tps_ratio": 0.9123241630671407,
+        "passes_per_tok": 0.2608082706766917
+      },
+      "on_6304_g2_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.7876489707475623,
+        "tps_ratio": 0.8431654632990643,
+        "passes_per_tok": 0.4432632553519771
+      },
+      "on_6304_g2_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.8119187047881502,
+        "tps_ratio": 0.9866586864990757,
+        "passes_per_tok": 0.38619791666666664
+      },
+      "on_6304_g2_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.6843501326259946,
+        "tps_ratio": 0.767022778250778,
+        "passes_per_tok": 0.46840324163853564
+      },
+      "on_6304_g2_length_1-16": {
+        "n": 86,
+        "acc_over_prop": 0.8188405797101449,
+        "tps_ratio": 0.7431727167299966,
+        "passes_per_tok": 0.471562884789629
+      },
+      "on_6304_g2_length_17-32": {
+        "n": 13,
+        "acc_over_prop": 0.7903225806451613,
+        "tps_ratio": 0.9359611926086941,
+        "passes_per_tok": 0.4070023859957938
+      },
+      "on_6304_g2_length_33-63": {
+        "n": 7,
+        "acc_over_prop": 0.7734375,
+        "tps_ratio": 0.9433987570537925,
+        "passes_per_tok": 0.40332867279676615
+      },
+      "on_6304_g2_length_64 (cap)": {
+        "n": 134,
+        "acc_over_prop": 0.7957349581111958,
+        "tps_ratio": 0.9813946997891172,
+        "passes_per_tok": 0.3908582089552239
+      },
+      "on_6304_g4_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.6946666666666667,
+        "tps_ratio": 0.7542406057310406,
+        "passes_per_tok": 0.3546639247135219
+      },
+      "on_6304_g4_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.7277742142398974,
+        "tps_ratio": 0.9073646729935674,
+        "passes_per_tok": 0.261328125
+      },
+      "on_6304_g4_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.5480033984706882,
+        "tps_ratio": 0.6986862190415021,
+        "passes_per_tok": 0.36928463595583155
+      },
+      "on_6304_g4_length_1-16": {
+        "n": 79,
+        "acc_over_prop": 0.796875,
+        "tps_ratio": 0.6737663795494362,
+        "passes_per_tok": 0.3918008152185367
+      },
+      "on_6304_g4_length_17-32": {
+        "n": 14,
+        "acc_over_prop": 0.7005494505494505,
+        "tps_ratio": 0.8753782256266334,
+        "passes_per_tok": 0.28048450065088365
+      },
+      "on_6304_g4_length_33-63": {
+        "n": 12,
+        "acc_over_prop": 0.5913461538461539,
+        "tps_ratio": 0.7697094120410021,
+        "passes_per_tok": 0.31602010239870326
+      },
+      "on_6304_g4_length_64 (cap)": {
+        "n": 135,
+        "acc_over_prop": 0.705305394560856,
+        "tps_ratio": 0.8938919664186945,
+        "passes_per_tok": 0.2675925925925926
+      },
+      "on_6305_g2_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.8206896551724138,
+        "tps_ratio": 0.8631994676526814,
+        "passes_per_tok": 0.44310792694931916
+      },
+      "on_6305_g2_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.8189099773637472,
+        "tps_ratio": 0.990195522092051,
+        "passes_per_tok": 0.3839699074074074
+      },
+      "on_6305_g2_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.6724598930481284,
+        "tps_ratio": 0.7539258686218693,
+        "passes_per_tok": 0.49070910585229466
+      },
+      "on_6305_g2_length_1-16": {
+        "n": 79,
+        "acc_over_prop": 0.8171428571428572,
+        "tps_ratio": 0.7116368804824725,
+        "passes_per_tok": 0.4967456594038872
+      },
+      "on_6305_g2_length_17-32": {
+        "n": 18,
+        "acc_over_prop": 0.7879746835443038,
+        "tps_ratio": 0.970630203899395,
+        "passes_per_tok": 0.4028709814274978
+      },
+      "on_6305_g2_length_33-63": {
+        "n": 10,
+        "acc_over_prop": 0.7193877551020408,
+        "tps_ratio": 0.9122339963734222,
+        "passes_per_tok": 0.4204576098383665
+      },
+      "on_6305_g2_length_64 (cap)": {
+        "n": 133,
+        "acc_over_prop": 0.809863523573201,
+        "tps_ratio": 0.9909852015976329,
+        "passes_per_tok": 0.38651315789473684
+      },
+      "on_6305_g4_split_familiar": {
+        "n": 60,
+        "acc_over_prop": 0.7043847241867044,
+        "tps_ratio": 0.7310734163434025,
+        "passes_per_tok": 0.35869231502286086
+      },
+      "on_6305_g4_split_math": {
+        "n": 120,
+        "acc_over_prop": 0.7508226931683559,
+        "tps_ratio": 0.9230662090278229,
+        "passes_per_tok": 0.25729166666666664
+      },
+      "on_6305_g4_split_shifted": {
+        "n": 60,
+        "acc_over_prop": 0.5758354755784062,
+        "tps_ratio": 0.6844831140451674,
+        "passes_per_tok": 0.39776968137900115
+      },
+      "on_6305_g4_length_1-16": {
+        "n": 82,
+        "acc_over_prop": 0.795774647887324,
+        "tps_ratio": 0.660566732814437,
+        "passes_per_tok": 0.4104957034835084
+      },
+      "on_6305_g4_length_17-32": {
+        "n": 13,
+        "acc_over_prop": 0.6303191489361702,
+        "tps_ratio": 0.7709877296649796,
+        "passes_per_tok": 0.318829453490932
+      },
+      "on_6305_g4_length_33-63": {
+        "n": 15,
+        "acc_over_prop": 0.619815668202765,
+        "tps_ratio": 0.8044078410839716,
+        "passes_per_tok": 0.2981942802054611
+      },
+      "on_6305_g4_length_64 (cap)": {
+        "n": 130,
+        "acc_over_prop": 0.7345206789385609,
+        "tps_ratio": 0.9133312028959496,
+        "passes_per_tok": 0.2614182692307692
+      }
+    },
     "acceptance_bootstrap": {
       "off_6304-original_g2": {
         "point": 0.016391286812015404,

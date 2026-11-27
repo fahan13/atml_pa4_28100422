@@ -202,7 +202,29 @@ def spec():
             x = [r for r in f64 if r["draft"] == d and r["gamma"] == g]
             fx[f"{d}_g{g}"] = {"spec_tps": np.mean([r["spec"]["tok_per_s"] for r in x]), "target_tps": np.mean([r["target"]["tok_per_s"] for r in x]),
                                "acc": sum(r["spec"]["accepted"] for r in x) / sum(r["spec"]["proposed"] for r in x)}
-    return {"by_condition": js, "acceptance_bootstrap": boot, "merged_vs_unmerged_off6304_g4": {"merged": merged, "unmerged": unm}, "fixed64": fx}
+    rows3 = []
+    wl = {}
+    lbin = lambda n: "1-16" if n <= 16 else "17-32" if n <= 32 else "33-63" if n < 64 else "64 (cap)"
+    for d in DRAFTS:
+        for g in (2, 4):
+            x = by[(d, g)]
+            for key, f in (("split", lambda r: r["split"]), ("length", lambda r: lbin(r["spec"]["tokens"]))):
+                for v in sorted({f(r) for r in x}):
+                    y = [r for r in x if f(r) == v]
+                    acc = sum(r["spec"]["accepted"] for r in y) / max(sum(r["spec"]["proposed"] for r in y), 1)
+                    ratio = np.mean([r["spec"]["tok_per_s"] for r in y]) / np.mean([r["target"]["tok_per_s"] for r in y])
+                    wl[f"{d}_g{g}_{key}_{v}"] = {"n": len(y), "acc_over_prop": acc, "tps_ratio": ratio,
+                                                "passes_per_tok": float(np.mean([r["spec"]["target_passes_per_token"] for r in y]))}
+    for g in (2, 4):
+        for key, vals in (("split", ("math", "familiar", "shifted")), ("length", ("1-16", "17-32", "33-63", "64 (cap)"))):
+            for v in vals:
+                k0 = f"original_g{g}_{key}_{v}"
+                if k0 not in wl:
+                    continue
+                rows3.append([str(g), f"{key}: {v}", str(wl[k0]["n"])] + [f"{wl[f'{d}_g{g}_{key}_{v}']['acc_over_prop']:.3f} / {wl[f'{d}_g{g}_{key}_{v}']['tps_ratio']:.2f}"
+                                                                     if f"{d}_g{g}_{key}_{v}" in wl else "--" for d in DRAFTS])
+    write_table("t3_spec_workload", ["$\\gamma$", "subset", "n (orig.)"] + [DN[d] for d in DRAFTS], rows3, colspec="lll" + "r" * 5)
+    return {"by_condition": js, "by_workload": wl, "acceptance_bootstrap": boot, "merged_vs_unmerged_off6304_g4": {"merged": merged, "unmerged": unm}, "fixed64": fx}
 
 
 def quality():

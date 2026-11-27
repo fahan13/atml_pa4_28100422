@@ -67,9 +67,9 @@ def part_b():
         if kind == "dense":
             out[f"{kind}_K{k}_{reg}"]["test_window_mask"] = {r: [f["test_with_window64_mask_at_test"][f"K{k}_{r}"]["acc"] for f in fs] for r in ("near", "far", "mixed")}
         cell = lambda v: f"{v.mean():.3f} $\\pm$ {v.std(ddof=1):.3f}" if len(v) > 1 else f"{v.mean():.3f}"
-        rows.append([kind, f"{k}", reg, cell(acc["near"]), cell(acc["far"]), cell(acc["mixed"]), " ".join(f"{x:.2f}" for x in acc["mixed"]),
+        rows.append([kind, f"{k}", f"{1 / k:.3f}", reg, cell(acc["near"]), cell(acc["far"]), cell(acc["mixed"]), " ".join(f"{x:.2f}" for x in acc["mixed"]),
                      f"{np.mean(out[f'{kind}_K{k}_{reg}']['train_s']):.0f}"])
-    write_table("t2b_accuracy", ["Model", "K", "trained on", "near", "far", "mixed", "mixed per seed", "train s"], rows, colspec="lrlrrrlr")
+    write_table("t2b_accuracy", ["Model", "K", "1/K", "trained on", "near", "far", "mixed", "mixed per seed", "train s"], rows, colspec="lrrlrrrlr")
     rows = []
     for k, reg in ((4, "mixed"), (8, "mixed"), (16, "mixed"), (16, "near")):
         d = out[f"dense_K{k}_{reg}"]

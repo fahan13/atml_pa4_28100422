@@ -1,0 +1,21 @@
+{
+  "name": "gated local/global memory (hybrid)",
+  "motivation": "W=64 window models reach near queries perfectly but far queries are outside the two-layer receptive field (2*(W-1)=126); ELU+1 linear attention reaches every position but only through a fixed 32x33 state per head",
+  "mechanism": "per head: softmax attention over the preceding 47 positions plus ELU+1 linear-attention memory over all preceding positions, sharing the same q/k/v projections; mixed by a token-dependent sigmoid gate (Linear 128->4 per block)",
+  "comparator": "W=64 sliding window (mixed-regime K=16) and ELU+1 linear attention (K=16)",
+  "state_matching": "persistent state per head = 47*64 (local K,V buffer) + 32*32 + 32 (linear S, z) = 4,064 FP32 elements vs 4,096 for the W=64 buffer (within 1%); local window reduced from 64 to 47 to make room for the linear state",
+  "attended_positions": "<=47 exact positions per query + compressed global state",
+  "parameters": {
+    "baseline": 462592,
+    "hybrid": 463624,
+    "relative_increase": 0.0022
+  },
+  "training": "K=16, mixed regime, seeds 6304/6305/6306, same 4,500 updates, optimiser and schedule as every other run",
+  "development_selection_rule": "none: no hyperparameters were tuned; the final (update 4,500) checkpoint is evaluated; development accuracy is only logged at the fixed checkpoints",
+  "prediction": "made at design time, before training: far-regime recall above the window model (which is at chance on far queries) because the linear path gives every query access to all keys, with near-regime recall close to the window model; mixed K=16 accuracy between linear attention and dense attention",
+  "outcome_files": [
+    "runs/hybrid_K16_mixed_s6304/final.json",
+    "runs/hybrid_K16_mixed_s6305/final.json",
+    "runs/hybrid_K16_mixed_s6306/final.json"
+  ]
+}
