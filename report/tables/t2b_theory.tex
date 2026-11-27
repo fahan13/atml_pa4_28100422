@@ -1,0 +1,11 @@
+\begin{tabular}{lrrr}
+\toprule
+Mechanism & pairs/head (T=256) & positions/query & persistent state B/layer (FP32) \\
+\midrule
+dense & 32,896 & 128.5 & 262,144 (KV cache, grows with T) \\
+window W=64 & 14,368 & 56.1 & 65,536 \\
+dilated (2 local + 2 stride-4 heads) & 14,368 / 8,320 & 74.5 (union) & -- \\
+linear ELU+1 & 0 (state) & all (compressed) & 16,896 \\
+hybrid (W=47 + linear, gated) & 10,951 + state & 47 + compressed & 65,024 \\
+\bottomrule
+\end{tabular}

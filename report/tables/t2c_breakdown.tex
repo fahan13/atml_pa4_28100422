@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Cell & n & FP16 reference & Sink+recent evict. & Question-aware evict. & INT4 token-wise K,V & INT4 channel-K / token-V & Hybrid FP16 + INT2 \\
+\midrule
+context = 2048 & 90 & 100 & 33 & 100 & 0 & 100 & 98 \\
+context = 4096 & 90 & 100 & 33 & 100 & 0 & 100 & 99 \\
+position = start & 60 & 100 & 0 & 100 & 0 & 100 & 100 \\
+position = middle & 60 & 100 & 0 & 100 & 0 & 100 & 95 \\
+position = end & 60 & 100 & 100 & 100 & 0 & 100 & 100 \\
+distractors = 0 & 60 & 100 & 33 & 100 & 0 & 100 & 100 \\
+distractors = 2 & 60 & 100 & 33 & 100 & 0 & 100 & 98 \\
+distractors = 8 & 60 & 100 & 33 & 100 & 0 & 100 & 97 \\
+\bottomrule
+\end{tabular}

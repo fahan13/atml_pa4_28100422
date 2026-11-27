@@ -1,0 +1,959 @@
+{
+  "toy": {
+    "edge_cases": {
+      "truncation_len2_gamma4": {
+        "len": 2,
+        "gammas": [
+          1,
+          0
+        ]
+      },
+      "one_token": {
+        "len": 1,
+        "gammas": [
+          0
+        ]
+      },
+      "eos_stops_correctly": 1.0,
+      "eos_mean_len": 3.666
+    }
+  },
+  "distill": {
+    "off_6304": {
+      "trainable": 1081344,
+      "student_params": 494032768,
+      "updates": 157,
+      "presentations": 832,
+      "kl_first10": 0.1654169811099564,
+      "kl_last10": 0.10920957107446157,
+      "math_cap_frac": 0.7831325301204819,
+      "timing": {
+        "student_generation_s": 0.0,
+        "teacher_scoring_s": 46.8487332810048,
+        "student_fwd_bwd_s": 179.2650285719999,
+        "optimizer_s": 1.0877374769993366,
+        "train_total_s": 181.63791815700006,
+        "merge_s": 0.11233032600011938,
+        "teacher_pool_generation_s": 299.40296706000004
+      },
+      "skipped": 0,
+      "merge_check": [
+        {
+          "id": "GSM8KTRAIN-0000",
+          "max_abs_logit_diff": 0.098388671875,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "GSM8KTRAIN-0001",
+          "max_abs_logit_diff": 0.23828125,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0000",
+          "max_abs_logit_diff": 0.15625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0001",
+          "max_abs_logit_diff": 0.15625,
+          "argmax_agree": 1.0
+        }
+      ]
+    },
+    "off_6305": {
+      "trainable": 1081344,
+      "student_params": 494032768,
+      "updates": 157,
+      "presentations": 832,
+      "kl_first10": 0.16573107608637655,
+      "kl_last10": 0.10999043742167487,
+      "math_cap_frac": 0.7831325301204819,
+      "timing": {
+        "student_generation_s": 0.0,
+        "teacher_scoring_s": 47.59695044999921,
+        "student_fwd_bwd_s": 182.77127170500012,
+        "optimizer_s": 1.1413798119995135,
+        "train_total_s": 185.241936205,
+        "merge_s": 0.08990889400001834,
+        "teacher_pool_generation_s": 299.40296706000004
+      },
+      "skipped": 0,
+      "merge_check": [
+        {
+          "id": "GSM8KTRAIN-0000",
+          "max_abs_logit_diff": 0.1875,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "GSM8KTRAIN-0001",
+          "max_abs_logit_diff": 0.17578125,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0000",
+          "max_abs_logit_diff": 0.181640625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0001",
+          "max_abs_logit_diff": 0.181640625,
+          "argmax_agree": 1.0
+        }
+      ]
+    },
+    "on_6304": {
+      "trainable": 1081344,
+      "student_params": 494032768,
+      "updates": 157,
+      "presentations": 836,
+      "kl_first10": 0.20082979141152463,
+      "kl_last10": 0.22188430798887565,
+      "math_cap_frac": 0.8395061728395061,
+      "timing": {
+        "student_generation_s": 2001.1078011890008,
+        "teacher_scoring_s": 52.51427184999807,
+        "student_fwd_bwd_s": 188.78023499699748,
+        "optimizer_s": 1.208112005001908,
+        "train_total_s": 2192.5638818429998,
+        "merge_s": 0.08256553000001077,
+        "teacher_pool_generation_s": 0.0
+      },
+      "skipped": 0,
+      "merge_check": [
+        {
+          "id": "GSM8KTRAIN-0000",
+          "max_abs_logit_diff": 0.25,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "GSM8KTRAIN-0001",
+          "max_abs_logit_diff": 0.140625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0000",
+          "max_abs_logit_diff": 0.1640625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0001",
+          "max_abs_logit_diff": 0.1640625,
+          "argmax_agree": 1.0
+        }
+      ]
+    },
+    "on_6305": {
+      "trainable": 1081344,
+      "student_params": 494032768,
+      "updates": 157,
+      "presentations": 839,
+      "kl_first10": 0.2002341177827475,
+      "kl_last10": 0.15600763225265837,
+      "math_cap_frac": 0.8484848484848485,
+      "timing": {
+        "student_generation_s": 1951.2738662699849,
+        "teacher_scoring_s": 51.894318226015,
+        "student_fwd_bwd_s": 184.6598449960079,
+        "optimizer_s": 1.1080927259981763,
+        "train_total_s": 2138.453955495,
+        "merge_s": 0.09143968500029587,
+        "teacher_pool_generation_s": 0.0
+      },
+      "skipped": 1,
+      "merge_check": [
+        {
+          "id": "GSM8KTRAIN-0000",
+          "max_abs_logit_diff": 0.16015625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "GSM8KTRAIN-0001",
+          "max_abs_logit_diff": 0.1640625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0000",
+          "max_abs_logit_diff": 0.212890625,
+          "argmax_agree": 1.0
+        },
+        {
+          "id": "SHORT-train-0001",
+          "max_abs_logit_diff": 0.212890625,
+          "argmax_agree": 1.0
+        }
+      ]
+    },
+    "student_total_params": 494032768
+  },
+  "align": {
+    "consistency": {
+      "teacher": {
+        "mean_source_len": 98.08333333333333,
+        "eos_frac": 0.6083333333333333,
+        "mean_target_entropy": 0.4201018837788556,
+        "records": 3438,
+        "exp_accept_original": 0.8814130391646015
+      },
+      "exact_spec_original_gamma4": {
+        "mean_source_len": 100.43333333333334,
+        "eos_frac": 0.625,
+        "mean_target_entropy": 0.435485634502156,
+        "records": 3551,
+        "exp_accept_original": 0.8808442441821602
+      },
+      "original_draft": {
+        "mean_source_len": 105.275,
+        "eos_frac": 0.5583333333333333,
+        "mean_target_entropy": 0.5502740269286257,
+        "records": 3599,
+        "exp_accept_original": 0.8685422628811579
+      }
+    }
+  },
+  "spec": {
+    "by_condition": {
+      "original_g2": {
+        "acc_over_prop": 0.7990768395329894,
+        "acc_over_exam": 0.860400526238854,
+        "mean_prefix": 1.666806721483444,
+        "passes_per_tok": 0.4230549841697891,
+        "draft_fwd_per_tok": 0.8362141350062449,
+        "spec_tps": 20.53075006719862,
+        "target_tps": 22.909241072515535,
+        "speedup": {
+          "point": 0.8961776604563992,
+          "lo": 0.8734355285558582,
+          "hi": 0.9177135245929605,
+          "reps": 2000
+        },
+        "pred_speedup": 0.9099971699785693,
+        "pred_speedup_from_tv": 0.9923886826858329,
+        "tokens_per_round": 2.5341846235700984,
+        "iid_tokens_per_round": 2.4376006350110204,
+        "pred_speedup_measured_tpr": 0.9460535916054886,
+        "break_even_alpha": 0.889,
+        "c": 0.849862578429968,
+        "v": 0.9789651901313922,
+        "exp_accept_teacher_bank": 0.8814130391646015,
+        "time_share": {
+          "draft_s": 0.593682999117458,
+          "target_s": 0.3506515585231665,
+          "accept_s": 0.004771875829402345,
+          "cache_s": 0.0011945155725718182,
+          "prefill_s": 0.04904100491903891,
+          "host": 0.000658046038362467
+        },
+        "stops": {
+          "length": 129,
+          "eos": 111
+        },
+        "spec_latency_s": 1.6923697673916724,
+        "target_latency_s": 1.6029917013250345,
+        "peak_gb": 4.228744192
+      },
+      "original_g4": {
+        "acc_over_prop": 0.7004807692307692,
+        "acc_over_exam": 0.8673651625193476,
+        "mean_prefix": 3.031538677442412,
+        "passes_per_tok": 0.3153472828708506,
+        "draft_fwd_per_tok": 1.236905764547919,
+        "spec_tps": 18.572623115085715,
+        "target_tps": 22.819581582398524,
+        "speedup": {
+          "point": 0.8138897309761094,
+          "lo": 0.7864327084140024,
+          "hi": 0.8408760557720932,
+          "reps": 2000
+        },
+        "pred_speedup": 0.6364471492666283,
+        "pred_speedup_from_tv": 0.9049555175544423,
+        "tokens_per_round": 3.625463994060876,
+        "iid_tokens_per_round": 2.7756215888099005,
+        "pred_speedup_measured_tpr": 0.8313151306688735,
+        "break_even_alpha": 0.932,
+        "c": 0.849862578429968,
+        "v": 0.9616684249031562,
+        "exp_accept_teacher_bank": 0.8814130391646015,
+        "time_share": {
+          "draft_s": 0.7333364424464014,
+          "target_s": 0.2190739985268157,
+          "accept_s": 0.0035923456067861663,
+          "cache_s": 0.0012414888053302344,
+          "prefill_s": 0.042279415711237195,
+          "host": 0.00047630890342929415
+        },
+        "stops": {
+          "length": 132,
+          "eos": 108
+        },
+        "spec_latency_s": 1.9516995290791745,
+        "target_latency_s": 1.6171280769333274,
+        "peak_gb": 4.228744192
+      },
+      "off_6304_g2": {
+        "acc_over_prop": 0.813191371681416,
+        "acc_over_exam": 0.8741082045184304,
+        "mean_prefix": 1.7006822101492267,
+        "passes_per_tok": 0.41872425001836044,
+        "draft_fwd_per_tok": 0.8272922500367208,
+        "spec_tps": 20.630349724516744,
+        "target_tps": 22.886455559198854,
+        "speedup": {
+          "point": 0.9014217894576819,
+          "lo": 0.8776906568556077,
+          "hi": 0.9252699752147929,
+          "reps": 2000
+        },
+        "pred_speedup": 0.933620981096304,
+        "pred_speedup_from_tv": 1.0084156992398332,
+        "tokens_per_round": 2.5606388738494856,
+        "iid_tokens_per_round": 2.4744715786585187,
+        "pred_speedup_measured_tpr": 0.9661320009715931,
+        "break_even_alpha": 0.879,
+        "c": 0.8357187600671288,
+        "v": 0.9789651901313922,
+        "exp_accept_teacher_bank": 0.8866173597426523,
+        "time_share": {
+          "draft_s": 0.5932040457512245,
+          "target_s": 0.3507053956105906,
+          "accept_s": 0.004553632669386407,
+          "cache_s": 0.0011438518058477839,
+          "prefill_s": 0.04973960164439593,
+          "host": 0.0006534725185547674
+        },
+        "stops": {
+          "length": 131,
+          "eos": 109
+        },
+        "spec_latency_s": 1.6765590271916533,
+        "target_latency_s": 1.6098899904750132,
+        "peak_gb": 4.228768768
+      },
+      "off_6304_g4": {
+        "acc_over_prop": 0.7353581321725366,
+        "acc_over_exam": 0.8834086047064417,
+        "mean_prefix": 3.141050254262602,
+        "passes_per_tok": 0.31436843375368834,
+        "draft_fwd_per_tok": 1.2353383183480868,
+        "spec_tps": 18.911207961131602,
+        "target_tps": 22.777459023236897,
+        "speedup": {
+          "point": 0.8302597731309248,
+          "lo": 0.8031327229918714,
+          "hi": 0.8579580462615379,
+          "reps": 2000
+        },
+        "pred_speedup": 0.6890784322360909,
+        "pred_speedup_from_tv": 0.9263716594803972,
+        "tokens_per_round": 3.7607197549770293,
+        "iid_tokens_per_round": 2.966168062472605,
+        "pred_speedup_measured_tpr": 0.8736628600466569,
+        "break_even_alpha": 0.926,
+        "c": 0.8357187600671288,
+        "v": 0.9616684249031562,
+        "exp_accept_teacher_bank": 0.8866173597426523,
+        "time_share": {
+          "draft_s": 0.7332851847821802,
+          "target_s": 0.21827511771572458,
+          "accept_s": 0.003455432702197579,
+          "cache_s": 0.001154267940387172,
+          "prefill_s": 0.0433616942499865,
+          "host": 0.0004683026095239577
+        },
+        "stops": {
+          "length": 133,
+          "eos": 107
+        },
+        "spec_latency_s": 1.9105365274875037,
+        "target_latency_s": 1.6227696505416702,
+        "peak_gb": 4.228768768
+      },
+      "off_6305_g2": {
+        "acc_over_prop": 0.8072485407900095,
+        "acc_over_exam": 0.8676685147359207,
+        "mean_prefix": 1.6955500392298872,
+        "passes_per_tok": 0.4196212890899477,
+        "draft_fwd_per_tok": 0.8298024740132288,
+        "spec_tps": 21.082540384497467,
+        "target_tps": 23.221005008153444,
+        "speedup": {
+          "point": 0.9079081795596223,
+          "lo": 0.8841522844614086,
+          "hi": 0.9316037573859995,
+          "reps": 2000
+        },
+        "pred_speedup": 0.9133928038595349,
+        "pred_speedup_from_tv": 0.9933100653061678,
+        "tokens_per_round": 2.551916932907348,
+        "iid_tokens_per_round": 2.458898747397609,
+        "pred_speedup_measured_tpr": 0.9479457277497875,
+        "break_even_alpha": 0.894,
+        "c": 0.8565422132136935,
+        "v": 0.9789651901313922,
+        "exp_accept_teacher_bank": 0.8870976823682768,
+        "time_share": {
+          "draft_s": 0.5949628997669596,
+          "target_s": 0.3500269047580931,
+          "accept_s": 0.004113939556343427,
+          "cache_s": 0.0011010580104487398,
+          "prefill_s": 0.049216052888308645,
+          "host": 0.0005791450198464517
+        },
+        "stops": {
+          "length": 131,
+          "eos": 109
+        },
+        "spec_latency_s": 1.6660081894125027,
+        "target_latency_s": 1.5829265455749693,
+        "peak_gb": 4.228768768
+      },
+      "off_6305_g4": {
+        "acc_over_prop": 0.7334910309481569,
+        "acc_over_exam": 0.8834283000949668,
+        "mean_prefix": 3.155075743466972,
+        "passes_per_tok": 0.3126888491319362,
+        "draft_fwd_per_tok": 1.2287460545965279,
+        "spec_tps": 19.308125085622002,
+        "target_tps": 23.180828766346643,
+        "speedup": {
+          "point": 0.83293506372184,
+          "lo": 0.8059078087328001,
+          "hi": 0.8597785948198327,
+          "reps": 2000
+        },
+        "pred_speedup": 0.6735844024817795,
+        "pred_speedup_from_tv": 0.9096537991311507,
+        "tokens_per_round": 3.756199923693247,
+        "iid_tokens_per_round": 2.955578750925853,
+        "pred_speedup_measured_tpr": 0.8560481362272775,
+        "break_even_alpha": 0.935,
+        "c": 0.8565422132136935,
+        "v": 0.9616684249031562,
+        "exp_accept_teacher_bank": 0.8870976823682768,
+        "time_share": {
+          "draft_s": 0.7345995621047553,
+          "target_s": 0.2171484745653023,
+          "accept_s": 0.0031586869208829515,
+          "cache_s": 0.0010716391522578674,
+          "prefill_s": 0.04360971995433253,
+          "host": 0.0004119173024690687
+        },
+        "stops": {
+          "length": 133,
+          "eos": 107
+        },
+        "spec_latency_s": 1.8801862236416695,
+        "target_latency_s": 1.5963214616500219,
+        "peak_gb": 4.228768768
+      },
+      "on_6304_g2": {
+        "acc_over_prop": 0.7960710944808232,
+        "acc_over_exam": 0.8595959595959596,
+        "mean_prefix": 1.6598158886858116,
+        "passes_per_tok": 0.4210155825809616,
+        "draft_fwd_per_tok": 0.8329816859952566,
+        "spec_tps": 21.214190856600418,
+        "target_tps": 23.4502147423662,
+        "speedup": {
+          "point": 0.904648042231951,
+          "lo": 0.8812479060502171,
+          "hi": 0.9265012320648411,
+          "reps": 2000
+        },
+        "pred_speedup": 0.9146752784550329,
+        "pred_speedup_from_tv": 0.9982183277358363,
+        "tokens_per_round": 2.536604565730779,
+        "iid_tokens_per_round": 2.429800281948719,
+        "pred_speedup_measured_tpr": 0.9548807384404919,
+        "break_even_alpha": 0.881,
+        "c": 0.8387484937054281,
+        "v": 0.9789651901313922,
+        "exp_accept_teacher_bank": 0.879031991129909,
+        "time_share": {
+          "draft_s": 0.5956825175141257,
+          "target_s": 0.34963808944466374,
+          "accept_s": 0.004190163720658838,
+          "cache_s": 0.0011159915242675142,
+          "prefill_s": 0.048802820169257556,
+          "host": 0.000570417627026648
+        },
+        "stops": {
+          "length": 134,
+          "eos": 106
+        },
+        "spec_latency_s": 1.6657863259166865,
+        "target_latency_s": 1.5645811326083465,
+        "peak_gb": 4.228768768
+      },
+      "on_6304_g4": {
+        "acc_over_prop": 0.7028265851795263,
+        "acc_over_exam": 0.8674130819092516,
+        "mean_prefix": 3.0571204860695707,
+        "passes_per_tok": 0.31165120266733837,
+        "draft_fwd_per_tok": 1.2286360606693534,
+        "spec_tps": 19.305312557584703,
+        "target_tps": 23.38065415742241,
+        "speedup": {
+          "point": 0.8256959975371796,
+          "lo": 0.7989688068319604,
+          "hi": 0.8518819749698846,
+          "reps": 2000
+        },
+        "pred_speedup": 0.6458613262540358,
+        "pred_speedup_from_tv": 0.90996596222071,
+        "tokens_per_round": 3.667659099367324,
+        "iid_tokens_per_round": 2.787965302477233,
+        "pred_speedup_measured_tpr": 0.8496515964744172,
+        "break_even_alpha": 0.927,
+        "c": 0.8387484937054281,
+        "v": 0.9616684249031562,
+        "exp_accept_teacher_bank": 0.879031991129909,
+        "time_share": {
+          "draft_s": 0.7357713116297238,
+          "target_s": 0.21675539732995605,
+          "accept_s": 0.0032126570524888733,
+          "cache_s": 0.0011437190981004076,
+          "prefill_s": 0.04271793766534178,
+          "host": 0.0003989772243891654
+        },
+        "stops": {
+          "length": 135,
+          "eos": 105
+        },
+        "spec_latency_s": 1.9060981001208424,
+        "target_latency_s": 1.577919385179185,
+        "peak_gb": 4.228768768
+      },
+      "on_6305_g2": {
+        "acc_over_prop": 0.8045563549160671,
+        "acc_over_exam": 0.8640721133209329,
+        "mean_prefix": 1.6692610572637505,
+        "passes_per_tok": 0.42543921190410716,
+        "draft_fwd_per_tok": 0.8422846738082143,
+        "spec_tps": 21.40818376536762,
+        "target_tps": 23.56700270907279,
+        "speedup": {
+          "point": 0.9083965419635621,
+          "lo": 0.8839075450025747,
+          "hi": 0.9312830749461242,
+          "reps": 2000
+        },
+        "pred_speedup": 0.9126434349819311,
+        "pred_speedup_from_tv": 0.9905321244276042,
+        "tokens_per_round": 2.5530243519245874,
+        "iid_tokens_per_round": 2.4518672831518957,
+        "pred_speedup_measured_tpr": 0.9502965067251676,
+        "break_even_alpha": 0.892,
+        "c": 0.8537951786907321,
+        "v": 0.9789651901313922,
+        "exp_accept_teacher_bank": 0.8824324843805844,
+        "time_share": {
+          "draft_s": 0.5955340382510099,
+          "target_s": 0.35008774909178464,
+          "accept_s": 0.004117222229567187,
+          "cache_s": 0.001097110961789497,
+          "prefill_s": 0.04859890689407359,
+          "host": 0.000564972571775155
+        },
+        "stops": {
+          "length": 133,
+          "eos": 107
+        },
+        "spec_latency_s": 1.6621246856832765,
+        "target_latency_s": 1.5557611731500516,
+        "peak_gb": 4.228768768
+      },
+      "on_6305_g4": {
+        "acc_over_prop": 0.7243073295342897,
+        "acc_over_exam": 0.879293893129771,
+        "mean_prefix": 3.109657981462838,
+        "passes_per_tok": 0.31776133243379884,
+        "draft_fwd_per_tok": 1.2493005380685287,
+        "spec_tps": 19.47999411289298,
+        "target_tps": 23.586348306024608,
+        "speedup": {
+          "point": 0.8259012315152342,
+          "lo": 0.7983026346216527,
+          "hi": 0.8520647563216016,
+          "reps": 2000
+        },
+        "pred_speedup": 0.6635235907184568,
+        "pred_speedup_from_tv": 0.9035294144144871,
+        "tokens_per_round": 3.7195585996955858,
+        "iid_tokens_per_round": 2.904142657184229,
+        "pred_speedup_measured_tpr": 0.8498256350638933,
+        "break_even_alpha": 0.934,
+        "c": 0.8537951786907321,
+        "v": 0.9616684249031562,
+        "exp_accept_teacher_bank": 0.8824324843805844,
+        "time_share": {
+          "draft_s": 0.7339983156320851,
+          "target_s": 0.21760631931342103,
+          "accept_s": 0.0031663620170814043,
+          "cache_s": 0.0010899461636945601,
+          "prefill_s": 0.04373809268428288,
+          "host": 0.00040096418943501576
+        },
+        "stops": {
+          "length": 130,
+          "eos": 110
+        },
+        "spec_latency_s": 1.8436949689458932,
+        "target_latency_s": 1.5628508828958578,
+        "peak_gb": 4.228768768
+      }
+    },
+    "acceptance_bootstrap": {
+      "off_6304-original_g2": {
+        "point": 0.016391286812015404,
+        "lo": 0.0010868081560052787,
+        "hi": 0.03215506102228929,
+        "reps": 2000
+      },
+      "off_6304-original_g4": {
+        "point": 0.028493439835387546,
+        "lo": 0.0062755665006355935,
+        "hi": 0.0506044296902706,
+        "reps": 2000
+      },
+      "off_6305-original_g2": {
+        "point": 0.014171955775082012,
+        "lo": 0.000494327081033541,
+        "hi": 0.028690225232669175,
+        "reps": 2000
+      },
+      "off_6305-original_g4": {
+        "point": 0.03131908622681068,
+        "lo": 0.007641238778032536,
+        "hi": 0.05553829913091645,
+        "reps": 2000
+      },
+      "on_6304-original_g2": {
+        "point": -0.003995310130706531,
+        "lo": -0.021107883848924223,
+        "hi": 0.01280702834917428,
+        "reps": 2000
+      },
+      "on_6304-original_g4": {
+        "point": 0.004939140728436708,
+        "lo": -0.01699641233345623,
+        "hi": 0.027151171665388232,
+        "reps": 2000
+      },
+      "on_6305-original_g2": {
+        "point": 0.0007158352168161741,
+        "lo": -0.01745783405698515,
+        "hi": 0.018729032217483534,
+        "reps": 2000
+      },
+      "on_6305-original_g4": {
+        "point": 0.018918434589381916,
+        "lo": -0.005097614237671799,
+        "hi": 0.04237500423816586,
+        "reps": 2000
+      }
+    },
+    "merged_vs_unmerged_off6304_g4": {
+      "merged": {
+        "spec_tps": 23.65942320427946,
+        "acc": 0.7521423862887278,
+        "draft_s_per_tok": 0.03189978959961337
+      },
+      "unmerged": {
+        "spec_tps": 17.742170465343797,
+        "acc": 0.7455853499018966,
+        "draft_s_per_tok": 0.045960273802709395
+      }
+    },
+    "fixed64": {
+      "original_g2": {
+        "spec_tps": 24.063330536441327,
+        "target_tps": 24.89193305934486,
+        "acc": 0.7839662447257384
+      },
+      "original_g4": {
+        "spec_tps": 22.922368253422267,
+        "target_tps": 24.932627510037065,
+        "acc": 0.7413455258001306
+      },
+      "off_6304_g2": {
+        "spec_tps": 25.02719923511309,
+        "target_tps": 25.482287763825592,
+        "acc": 0.8065068493150684
+      },
+      "off_6304_g4": {
+        "spec_tps": 23.65942320427946,
+        "target_tps": 25.538428835819577,
+        "acc": 0.7521423862887278
+      },
+      "off_6305_g2": {
+        "spec_tps": 25.032428908231196,
+        "target_tps": 25.489594528311738,
+        "acc": 0.8023952095808383
+      },
+      "off_6305_g4": {
+        "spec_tps": 23.550237015487948,
+        "target_tps": 25.564569623945875,
+        "acc": 0.7490170380078637
+      },
+      "on_6304_g2": {
+        "spec_tps": 25.165507947088667,
+        "target_tps": 25.494100193275813,
+        "acc": 0.8129310344827586
+      },
+      "on_6304_g4": {
+        "spec_tps": 23.355055855376737,
+        "target_tps": 25.47191377992102,
+        "acc": 0.7428385416666666
+      },
+      "on_6305_g2": {
+        "spec_tps": 24.946480293429772,
+        "target_tps": 25.380165621350923,
+        "acc": 0.810671256454389
+      },
+      "on_6305_g4": {
+        "spec_tps": 23.474530800565514,
+        "target_tps": 25.474827826661624,
+        "acc": 0.7496714848883048
+      }
+    }
+  },
+  "quality": {
+    "target": {
+      "math": {
+        "n": 120,
+        "accuracy": 0.6583333333333333,
+        "truncated": 0.09166666666666666,
+        "extracted": 1.0
+      },
+      "familiar": {
+        "n": 60,
+        "accuracy": 0.35,
+        "truncated": 0.21666666666666667,
+        "extracted": 1.0,
+        "contains": 0.9666666666666667
+      },
+      "shifted": {
+        "n": 60,
+        "accuracy": 0.6833333333333333,
+        "truncated": 0.08333333333333333,
+        "extracted": 1.0,
+        "contains": 1.0
+      }
+    },
+    "original": {
+      "math": {
+        "n": 120,
+        "accuracy": 0.38333333333333336,
+        "truncated": 0.125,
+        "extracted": 1.0
+      },
+      "familiar": {
+        "n": 60,
+        "accuracy": 0.3,
+        "truncated": 0.43333333333333335,
+        "extracted": 1.0,
+        "contains": 0.7833333333333333
+      },
+      "shifted": {
+        "n": 60,
+        "accuracy": 0.85,
+        "truncated": 0.016666666666666666,
+        "extracted": 1.0,
+        "contains": 0.95
+      }
+    },
+    "off_6304": {
+      "math": {
+        "n": 120,
+        "accuracy": 0.25,
+        "truncated": 0.11666666666666667,
+        "extracted": 1.0
+      },
+      "familiar": {
+        "n": 60,
+        "accuracy": 0.35,
+        "truncated": 0.2833333333333333,
+        "extracted": 1.0,
+        "contains": 0.9666666666666667
+      },
+      "shifted": {
+        "n": 60,
+        "accuracy": 0.85,
+        "truncated": 0.016666666666666666,
+        "extracted": 1.0,
+        "contains": 0.9666666666666667
+      }
+    },
+    "off_6305": {
+      "math": {
+        "n": 120,
+        "accuracy": 0.3416666666666667,
+        "truncated": 0.15,
+        "extracted": 1.0
+      },
+      "familiar": {
+        "n": 60,
+        "accuracy": 0.35,
+        "truncated": 0.23333333333333334,
+        "extracted": 1.0,
+        "contains": 0.9666666666666667
+      },
+      "shifted": {
+        "n": 60,
+        "accuracy": 0.85,
+        "truncated": 0.016666666666666666,
+        "extracted": 1.0,
+        "contains": 0.95
+      }
+    },
+    "on_6304": {
+      "math": {
+        "n": 120,
+        "accuracy": 0.225,
+        "truncated": 0.375,
+        "extracted": 1.0
+      },
+      "familiar": {
+        "n": 60,
+        "accuracy": 0.35,
+        "truncated": 0.23333333333333334,
+        "extracted": 1.0,
+        "contains": 0.9333333333333333
+      },
+      "shifted": {
+        "n": 60,
+        "accuracy": 0.8666666666666667,
+        "truncated": 0.0,
+        "extracted": 1.0,
+        "contains": 0.9666666666666667
+      }
+    },
+    "on_6305": {
+      "math": {
+        "n": 120,
+        "accuracy": 0.2,
+        "truncated": 0.2916666666666667,
+        "extracted": 1.0
+      },
+      "familiar": {
+        "n": 60,
+        "accuracy": 0.35,
+        "truncated": 0.23333333333333334,
+        "extracted": 1.0,
+        "contains": 0.9333333333333333
+      },
+      "shifted": {
+        "n": 60,
+        "accuracy": 0.8333333333333334,
+        "truncated": 0.016666666666666666,
+        "extracted": 1.0,
+        "contains": 0.9333333333333333
+      }
+    }
+  },
+  "amortized": {
+    "off_6304": {
+      "training_cost_s": 481.0408852170001,
+      "seconds_saved_per_token_vs_original_draft": 0.0009639954858872701,
+      "break_even_tokens": 499007.4043492493,
+      "vs_target_only_saved_per_token": -0.008975641705064215
+    },
+    "on_6304": {
+      "training_cost_s": 2192.5638818429998,
+      "seconds_saved_per_token_vs_original_draft": 0.0020434774542010883,
+      "break_even_tokens": 1072957.2167950333,
+      "vs_target_only_saved_per_token": -0.009028810175587633
+    }
+  },
+  "examples": {
+    "GSM8K-0000": {
+      "target": {
+        "text": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, we'll follow these steps:\n\n1. **Calculate the total number of eggs laid per day:**\n   Janet's ducks lay 16 eggs per day.\n\n2. **Calculate the total number of eggs eaten for breakfast:**\n   Janet eats 3 eggs for breakfast every morning.\n   \\[\n   3 \\text{ eggs/day} \\times 1 \\text{ (since we're considering every",
+        "correct": true,
+        "tokens": 399
+      },
+      "original": {
+        "text": "To determine how much money Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. **Calculate the total number of eggs laid by the ducks each day:**\n   Janet's ducks lay 16 eggs per day.\n\n2. **Calculate the number of eggs Janet eats each day:**\n   Janet eats 3 eggs for breakfast every morning. \n   Therefore, the food delivered to her home is:\n   \\[\n   3 \\text{ eggs}\n   \\",
+        "correct": false,
+        "tokens": 344
+      },
+      "off_6304": {
+        "text": "To determine how much Janet makes at the farmers' market every day from the eggs she sells, we need to follow these steps:\n\n1. **Calculate the daily egg production:**\n   Janet's ducks lay 16 eggs per day.\n\n2. **Subtract her daily breakfast consumption:**\n   She eats 3 eggs daily from breakfast. Subtract these from her daily egg production:\n   \\[\n   16 - 3 = 13 \\text{ eggs}\n   \\]\n\n3. **Subtract her",
+        "correct": true,
+        "tokens": 250
+      },
+      "on_6304": {
+        "text": "To determine how much money Janet makes at the farmers' market every day, we need to follow these steps:\n\n1. **Calculate the total number of eggs Janet's ducks lay each day:**\n   - Janet's ducks lay 16 eggs per day.\n\n2. **Calculate the number of eggs Janet eats in a day:**\n   - Janet eats 3 eggs every morning.\n   - Since there are 7 days in a week, this makes a total of:\n     \\[\n     3 \\text{ eggs",
+        "correct": false,
+        "tokens": 423
+      }
+    },
+    "GSM8K-0001": {
+      "target": {
+        "text": "To determine the speed Marissa needs to walk the remaining distance to achieve an average speed of 4 miles per hour for the entire hike, we need to follow these steps:\n\n1. **Calculate the total distance and time required for the specified average speed:**\n\n   Marissa wants her average speed to be 4 miles per hour for the entire 12-mile hike. To find the total time required to cover 12 miles at 4 m",
+        "correct": true,
+        "tokens": 512
+      },
+      "original": {
+        "text": "To determine the required speed to achieve the calculated average speed, we need to follow these steps:\n\n1. **Calculate the total time taken:**\n   Marissa took 1 hour for the first 4 miles and 1 hour for the next two miles. Thus, the total time taken is:\n   \\[\n   1 \\text{ hour} + 1 \\text{ hour} = 2 \\text{ hours}\n   \\]\n\n2. **Calculate the distance Marissa has left to walk:**\n   The total distance o",
+        "correct": false,
+        "tokens": 512
+      },
+      "off_6304": {
+        "text": "To determine the required speed to achieve the calculated average, we start by finding the total time Marissa took to hike the total distance of 12 miles.\n\n1. **Walking first 4 miles:**\n   \\[\n   \\text{Time} = 4 \\text{ miles} \\times \\frac{1}{4} = 1 \\text{ hour}\n   \\]\n\n2. **Walking next 2 miles:**\n   \\[\n   \\text{Additional time} = 2 \\text{ miles} \\times \\frac{1}{4} = 0.5 \\text{ hours}\n   \\]\n\n3. **Co",
+        "correct": false,
+        "tokens": 512
+      },
+      "on_6304": {
+        "text": "To determine the speed Marissa needs to walk the remaining distance to achieve an average speed of 4 miles per hour for the entire hike, we can follow this step-by-step process:\n\n1. **Calculate Marissa's total hiking time:**\n\n   Marissa took 1 hour to walk the first 4 miles.\n   Then, she took another hour to walk the next two miles.\n\n   \\[\n   \\text{First half of the trail} \\times \\frac{1}{2} = 4 \\",
+        "correct": false,
+        "tokens": 512
+      }
+    },
+    "SHORT-shifted-0000": {
+      "target": {
+        "text": "October",
+        "correct": true,
+        "tokens": 2
+      },
+      "original": {
+        "text": "October",
+        "correct": true,
+        "tokens": 2
+      },
+      "off_6304": {
+        "text": "October",
+        "correct": true,
+        "tokens": 2
+      },
+      "on_6304": {
+        "text": "October",
+        "correct": true,
+        "tokens": 2
+      }
+    },
+    "SHORT-shifted-0001": {
+      "target": {
+        "text": "9610",
+        "correct": true,
+        "tokens": 5
+      },
+      "original": {
+        "text": "9610",
+        "correct": true,
+        "tokens": 5
+      },
+      "off_6304": {
+        "text": "9610",
+        "correct": true,
+        "tokens": 5
+      },
+      "on_6304": {
+        "text": "9610",
+        "correct": true,
+        "tokens": 5
+      }
+    }
+  }
+}

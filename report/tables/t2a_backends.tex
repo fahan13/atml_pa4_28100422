@@ -1,0 +1,15 @@
+\begin{tabular}{lll}
+\toprule
+SDPA backend & dtype & status on T4 (sm75) \\
+\midrule
+flash & fp32 & unsupported \\
+efficient & fp32 & supported \\
+math & fp32 & supported \\
+cudnn & fp32 & unsupported \\
+flash & fp16 & unsupported \\
+efficient & fp16 & supported \\
+math & fp16 & supported \\
+cudnn & fp16 & unsupported \\
+default & fp16 & mem-efficient (cutlass sm75 fmha kernel, profiler) \\
+\bottomrule
+\end{tabular}

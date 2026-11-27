@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Cache & prefill ms & scoring ms & compress ms & suffix ms & decode ms & prefill peak GB & post-prefill peak GB & cache MB + shared \\
+\midrule
+FP16 reference & 3077 & 0 & 0.2 & 50 & 260 & 9.27 & 5.82 & 112.5 + 1.1 \\
+Sink+recent eviction & 3077 & 0 & 4.6 & 48 & 243 & 9.27 & 5.69 & 32.2 + 1.1 \\
+Question-aware eviction & 3077 & 80 & 2.5 & 48 & 241 & 9.27 & 5.69 & 32.2 + 1.1 \\
+INT4 token-wise K,V & 3077 & 0 & 40.2 & 49 & 834 & 9.27 & 5.83 & 32.2 + 1.4 \\
+INT4 channel-K / token-V & 3077 & 0 & 40.9 & 50 & 262 & 9.27 & 5.83 & 32.2 + 1.1 \\
+Hybrid FP16 + INT2 & 3077 & 80 & 122.5 & 49 & 259 & 9.27 & 5.83 & 31.2 + 1.1 \\
+\bottomrule
+\end{tabular}

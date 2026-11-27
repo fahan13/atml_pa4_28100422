@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Cache (matched INT4 budget) & EM \% & EM | ref ok & ref NLL & KL first & KL TF & evidence \% & MB & frac FP16 \\
+\midrule
+FP16 reference & 100.0 & 100.0 & 0.005 & 0.000 & 0.000 & -- & 112.5 & 1.000 \\
+Sink+recent eviction & 33.3 & 33.3 & 9.163 & 2.098 & 1.830 & 33.3 & 32.2 & 0.287 \\
+Question-aware eviction & 100.0 & 100.0 & 0.004 & 0.002 & 0.000 & 100.0 & 32.2 & 0.287 \\
+INT4 token-wise K,V & 0.0 & 0.0 & 21.792 & 5.591 & 4.356 & -- & 32.2 & 0.287 \\
+INT4 channel-K / token-V & 100.0 & 100.0 & 0.008 & 0.002 & 0.000 & -- & 32.2 & 0.287 \\
+Hybrid FP16 + INT2 & 98.3 & 98.3 & 0.042 & 0.013 & 0.007 & 99.4 & 31.2 & 0.278 \\
+\bottomrule
+\end{tabular}

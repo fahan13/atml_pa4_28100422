@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrr}
+\toprule
+Trained dense model & near (dense $\to$ +W64 at test) & far & mixed & trained W64: near / far \\
+\midrule
+dense K=4 (mixed) & 1.000 $\to$ 1.000 & 1.000 $\to$ 0.015 & 1.000 $\to$ 0.260 & 1.000 / 0.015 \\
+dense K=8 (mixed) & 1.000 $\to$ 1.000 & 1.000 $\to$ 0.016 & 1.000 $\to$ 0.243 & 1.000 / 0.016 \\
+dense K=16 (mixed) & 0.673 $\to$ 0.676 & 0.676 $\to$ 0.016 & 0.674 $\to$ 0.159 & 1.000 / 0.016 \\
+dense K=16 (near) & 1.000 $\to$ 1.000 & 0.998 $\to$ 0.017 & 0.999 $\to$ 0.224 & 1.000 / 0.016 \\
+\bottomrule
+\end{tabular}

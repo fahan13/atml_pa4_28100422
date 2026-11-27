@@ -1,0 +1,52 @@
+{
+  "exact_gamma1_1M_seed11": {
+    "test": {
+      "chi2": 25.335206267749175,
+      "p": 0.5000703139215482,
+      "df": 26,
+      "min_expected": 228.5477444163674,
+      "max_abs_freq_gap": 0.00036866964108819844
+    },
+    "rounds": {
+      "rounds": 2242354,
+      "proposed": 1392960,
+      "accepted": 757646,
+      "examined": 1392960,
+      "accepted_over_proposed": 0.5439108086377211,
+      "accepted_over_examined": 0.5439108086377211,
+      "mean_accepted_prefix": 0.5439108086377211,
+      "bonus_rounds": 757646,
+      "full_accept_rounds": 757646
+    }
+  },
+  "exact_gamma2_1M_seed12": {
+    "test": {
+      "chi2": 30.996768704981378,
+      "p": 0.22838978368775587,
+      "df": 26,
+      "min_expected": 228.5477444163674,
+      "max_abs_freq_gap": 0.0007172091828765159
+    },
+    "rounds": {
+      "rounds": 1935934,
+      "proposed": 2391687,
+      "accepted": 1064066,
+      "examined": 2000000,
+      "accepted_over_proposed": 0.44490186215838445,
+      "accepted_over_examined": 0.532033,
+      "mean_accepted_prefix": 0.7645871521398131,
+      "bonus_rounds": 455753,
+      "full_accept_rounds": 455753
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": null,
+    "cuda_visible_devices": null,
+    "huggingface_hub": "0.36.2"
+  },
+  "note": "follow-up run on CPU after the 100k gamma=1 check gave p=0.018; same chains and sampler"
+}
