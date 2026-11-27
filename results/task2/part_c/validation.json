@@ -1,0 +1,170 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sink": 8,
+  "recent": 64,
+  "pool": 7,
+  "max_new": 16,
+  "index_bytes": 4,
+  "selection": "one shared position set for all layers and heads (scores summed over layers, heads and suffix queries, max-pooled with kernel 7); FP32 attention of suffix queries (post-RoPE) against cached keys",
+  "quant": "asymmetric min/max per group of 64, FP16 scale and FP16 offset (min), round-half-even codes, dequantised to FP16 for SDPA",
+  "answer_extractor": "first 5-digit run in the decoded greedy output",
+  "cases": [
+    {
+      "id": "KV-2048-end-0-00",
+      "tokens": 2671,
+      "split_vs_full_max_abs": 0.1640625,
+      "max_abs_logit": 41.5,
+      "argmax_agree": 0.9898914098739624,
+      "finite": true,
+      "hf_generate": [
+        18,
+        23,
+        22,
+        20,
+        22,
+        151645
+      ],
+      "ours_full_cache": [
+        18,
+        23,
+        22,
+        20,
+        22,
+        151645
+      ],
+      "generation_match": true,
+      "index_select_all_vs_split_max_abs": 0.0
+    },
+    {
+      "id": "KV-2048-end-2-00",
+      "tokens": 2661,
+      "split_vs_full_max_abs": 0.1640625,
+      "max_abs_logit": 40.90625,
+      "argmax_agree": 0.9969936609268188,
+      "finite": true,
+      "hf_generate": [
+        24,
+        24,
+        18,
+        18,
+        16,
+        151645
+      ],
+      "ours_full_cache": [
+        24,
+        24,
+        18,
+        18,
+        16,
+        151645
+      ],
+      "generation_match": true,
+      "index_select_all_vs_split_max_abs": 0.0
+    },
+    {
+      "id": "KV-2048-end-8-00",
+      "tokens": 2647,
+      "split_vs_full_max_abs": 0.1640625,
+      "max_abs_logit": 40.96875,
+      "argmax_agree": 0.9924442768096924,
+      "finite": true,
+      "hf_generate": [
+        18,
+        18,
+        21,
+        18,
+        19,
+        151645
+      ],
+      "ours_full_cache": [
+        18,
+        18,
+        21,
+        18,
+        19,
+        151645
+      ],
+      "generation_match": true,
+      "index_select_all_vs_split_max_abs": 0.0
+    },
+    {
+      "id": "KV-2048-middle-0-00",
+      "tokens": 2676,
+      "split_vs_full_max_abs": 0.1640625,
+      "max_abs_logit": 40.5,
+      "argmax_agree": 0.9902840256690979,
+      "finite": true,
+      "hf_generate": [
+        18,
+        17,
+        15,
+        20,
+        21,
+        151645
+      ],
+      "ours_full_cache": [
+        18,
+        17,
+        15,
+        20,
+        21,
+        151645
+      ],
+      "generation_match": true,
+      "index_select_all_vs_split_max_abs": 0.0
+    },
+    {
+      "id": "KV-2048-middle-2-00",
+      "tokens": 2669,
+      "split_vs_full_max_abs": 0.1640625,
+      "max_abs_logit": 40.34375,
+      "argmax_agree": 0.9943798780441284,
+      "finite": true,
+      "hf_generate": [
+        19,
+        24,
+        16,
+        16,
+        20,
+        151645
+      ],
+      "ours_full_cache": [
+        19,
+        24,
+        16,
+        16,
+        20,
+        151645
+      ],
+      "generation_match": true,
+      "index_select_all_vs_split_max_abs": 0.0
+    },
+    {
+      "id": "KV-2048-middle-8-00",
+      "tokens": 2647,
+      "split_vs_full_max_abs": 0.1640625,
+      "max_abs_logit": 40.4375,
+      "argmax_agree": 0.9935776591300964,
+      "finite": true,
+      "hf_generate": [
+        23,
+        19,
+        20,
+        21,
+        16,
+        151645
+      ],
+      "ours_full_cache": [
+        23,
+        19,
+        20,
+        21,
+        16,
+        151645
+      ],
+      "generation_match": true,
+      "index_select_all_vs_split_max_abs": 0.0
+    }
+  ]
+}

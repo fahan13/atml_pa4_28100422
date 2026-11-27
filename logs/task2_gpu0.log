@@ -1,0 +1,405 @@
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:986.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:988.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: Flash attention only supports gpu architectures in the range [sm80, sm121]. Attempting to run on a sm 7.5 gpu. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:342.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:990.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:706.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: Expected query, key and value to all be of dtype: {Half}. Got Query dtype: float, Key dtype: float, and Value dtype: float instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:91.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/kaggle/working/repo/task2_attn/ops.py:63: UserWarning: cuDNN MHA only supports gpu architectures in the range [sm80, sm121]. Attempting to run on a sm 7.5 gpu. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:647.)
+  return F.scaled_dot_product_attention(q, k, v, is_causal=causal)
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:335.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+corr 256 float32 dense 0.0 
+corr 256 float32 tiled128 1.8738457185918378e-07 
+corr 256 float32 sdpa_default 2.116138091423636e-07 
+corr 256 float32 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 256 float32 sdpa_efficient 2.116138091423636e-07 
+corr 256 float32 sdpa_math 1.692859967761251e-07 
+corr 256 float32 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 256 float16 dense 0.0006000298308208585 
+corr 256 float16 tiled128 0.0003780992701649666 
+corr 256 float16 sdpa_default 0.0004046817193739116 
+corr 256 float16 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 256 float16 sdpa_efficient 0.0004046817193739116 
+corr 256 float16 sdpa_math 0.00037813428207300603 
+corr 256 float16 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 512 float32 dense 0.0 
+corr 512 float32 tiled128 2.2879065397773957e-07 
+corr 512 float32 sdpa_default 2.68190603947005e-07 
+corr 512 float32 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 512 float32 sdpa_efficient 2.68190603947005e-07 
+corr 512 float32 sdpa_math 1.8353206598931138e-07 
+corr 512 float32 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 512 float16 dense 0.000621004612185061 
+corr 512 float16 tiled128 0.000384950457373634 
+corr 512 float16 sdpa_default 0.00041143811540678144 
+corr 512 float16 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 512 float16 sdpa_efficient 0.00041143811540678144 
+corr 512 float16 sdpa_math 0.0003849650966003537 
+corr 512 float16 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 1024 float32 dense 0.0 
+corr 1024 float32 tiled128 2.8695987452920235e-07 
+corr 1024 float32 sdpa_default 3.548105382833455e-07 
+corr 1024 float32 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 1024 float32 sdpa_efficient 3.548105382833455e-07 
+corr 1024 float32 sdpa_math 2.0384725019084726e-07 
+corr 1024 float32 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 1024 float16 dense 0.000655255513265729 
+corr 1024 float16 tiled128 0.0003934035776183009 
+corr 1024 float16 sdpa_default 0.0004199399845674634 
+corr 1024 float16 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 1024 float16 sdpa_efficient 0.0004199399845674634 
+corr 1024 float16 sdpa_math 0.0003934063424821943 
+corr 1024 float16 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 2048 float32 dense 0.0 
+corr 2048 float32 tiled128 3.607949281558831e-07 
+corr 2048 float32 sdpa_default 4.6652485252707265e-07 
+corr 2048 float32 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 2048 float32 sdpa_efficient 4.6652485252707265e-07 
+corr 2048 float32 sdpa_math 2.234469747008916e-07 
+corr 2048 float32 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 2048 float16 dense 0.0006662847590632737 
+corr 2048 float16 tiled128 0.0003965920186601579 
+corr 2048 float16 sdpa_default 0.0004246631870046258 
+corr 2048 float16 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 2048 float16 sdpa_efficient 0.0004246631870046258 
+corr 2048 float16 sdpa_math 0.00039660721085965633 
+corr 2048 float16 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 4096 float32 dense 0.0 
+corr 4096 float32 tiled128 4.638189352590416e-07 
+corr 4096 float32 sdpa_default 6.19122147327289e-07 
+corr 4096 float32 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 4096 float32 sdpa_efficient 6.19122147327289e-07 
+corr 4096 float32 sdpa_math 2.4845391521921556e-07 
+corr 4096 float32 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+corr 4096 float16 dense 0.0006786872399970889 
+corr 4096 float16 tiled128 0.0003984145587310195 
+corr 4096 float16 sdpa_default 0.0004287200281396508 
+corr 4096 float16 sdpa_flash None RuntimeError: No available kernel. Aborting execution.
+corr 4096 float16 sdpa_efficient 0.0004287200281396508 
+corr 4096 float16 sdpa_math 0.00039841915713623166 
+corr 4096 float16 sdpa_cudnn None RuntimeError: No available kernel. Aborting execution.
+time 256 float32 dense fwd 0.0007912166999972214 
+time 256 float32 dense fwd+bwd 0.0025832793000006406 
+time 256 float32 tiled128 fwd 0.0034343567000007626 
+time 256 float32 tiled128 fwd+bwd 0.008474091799996586 
+time 256 float32 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float32 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float32 sdpa_efficient fwd 0.0002236429999925349 
+time 256 float32 sdpa_efficient fwd+bwd 0.0008835503999932825 
+time 256 float32 sdpa_math fwd 0.0006440861000100995 
+time 256 float32 sdpa_math fwd+bwd 0.0016220782000004874 
+time 256 float32 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float32 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float16 dense fwd 0.0009371842000177822 
+time 256 float16 dense fwd+bwd 0.0025900558999865098 
+time 256 float16 tiled128 fwd 0.0037327917999959936 
+time 256 float16 tiled128 fwd+bwd 0.009458725099995036 
+time 256 float16 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float16 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float16 sdpa_efficient fwd 0.00025762279999526073 
+time 256 float16 sdpa_efficient fwd+bwd 0.000830826200001411 
+time 256 float16 sdpa_math fwd 0.0008216842000024372 
+time 256 float16 sdpa_math fwd+bwd 0.0019680962999984787 
+time 256 float16 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 256 float16 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float32 dense fwd 0.001074119000003293 
+time 512 float32 dense fwd+bwd 0.0031001123000066856 
+time 512 float32 tiled128 fwd 0.008514594400003262 
+time 512 float32 tiled128 fwd+bwd 0.022692197199990004 
+time 512 float32 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float32 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float32 sdpa_efficient fwd 0.0003381423999940125 
+time 512 float32 sdpa_efficient fwd+bwd 0.0011842227999864009 
+time 512 float32 sdpa_math fwd 0.000882619800017892 
+time 512 float32 sdpa_math fwd+bwd 0.0016386457000066913 
+time 512 float32 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float32 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float16 dense fwd 0.0010617149000040627 
+time 512 float16 dense fwd+bwd 0.0026812381000183906 
+time 512 float16 tiled128 fwd 0.010305350900000575 
+time 512 float16 tiled128 fwd+bwd 0.027028416499990725 
+time 512 float16 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float16 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float16 sdpa_efficient fwd 0.00033273979999535184 
+time 512 float16 sdpa_efficient fwd+bwd 0.000850528200004419 
+time 512 float16 sdpa_math fwd 0.0011342609000053016 
+time 512 float16 sdpa_math fwd+bwd 0.0018484590000014123 
+time 512 float16 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 512 float16 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float32 dense fwd 0.002840971699998818 
+time 1024 float32 dense fwd+bwd 0.009065798599988285 
+time 1024 float32 tiled128 fwd 0.02748003159999257 
+time 1024 float32 tiled128 fwd+bwd 0.07427488730000391 
+time 1024 float32 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float32 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float32 sdpa_efficient fwd 0.0005997734999994009 
+time 1024 float32 sdpa_efficient fwd+bwd 0.0023419464999960837 
+time 1024 float32 sdpa_math fwd 0.0021465128999921036 
+time 1024 float32 sdpa_math fwd+bwd 0.004041335500005516 
+time 1024 float32 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float32 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float16 dense fwd 0.00159620320000613 
+time 1024 float16 dense fwd+bwd 0.005360967199993638 
+time 1024 float16 tiled128 fwd 0.028365245799994908 
+time 1024 float16 tiled128 fwd+bwd 0.08479927990000533 
+time 1024 float16 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float16 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float16 sdpa_efficient fwd 0.0003009789999964596 
+time 1024 float16 sdpa_efficient fwd+bwd 0.0009619724000060614 
+time 1024 float16 sdpa_math fwd 0.0024291301999937787 
+time 1024 float16 sdpa_math fwd+bwd 0.004412702500007981 
+time 1024 float16 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 1024 float16 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float32 dense fwd 0.010384956600000805 
+time 2048 float32 dense fwd+bwd 0.03494297230000143 
+time 2048 float32 tiled128 fwd 0.13342076010001164 
+time 2048 float32 tiled128 fwd+bwd 0.28728101789999416 
+time 2048 float32 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float32 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float32 sdpa_efficient fwd 0.003871861200013882 
+time 2048 float32 sdpa_efficient fwd+bwd 0.01079238120000241 
+time 2048 float32 sdpa_math fwd 0.007670641999987992 
+time 2048 float32 sdpa_math fwd+bwd 0.015190456999988555 
+time 2048 float32 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float32 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float16 dense fwd 0.005645400899993547 
+time 2048 float16 dense fwd+bwd 0.02007378529999073 
+time 2048 float16 tiled128 fwd 0.09343664769999123 
+time 2048 float16 tiled128 fwd+bwd 0.3768803966999883 
+time 2048 float16 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float16 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float16 sdpa_efficient fwd 0.0009914766999884251 
+time 2048 float16 sdpa_efficient fwd+bwd 0.0038754273999984435 
+time 2048 float16 sdpa_math fwd 0.008748897800001033 
+time 2048 float16 sdpa_math fwd+bwd 0.016090936600011218 
+time 2048 float16 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 2048 float16 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float32 dense fwd 0.04099436879999985 
+time 4096 float32 dense fwd+bwd 0.1365845965999938 
+time 4096 float32 tiled128 fwd 0.41018683939999506 
+time 4096 float32 tiled128 fwd+bwd 1.0948380431000089 
+time 4096 float32 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float32 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float32 sdpa_efficient fwd 0.006169705200005637 
+time 4096 float32 sdpa_efficient fwd+bwd 0.02627726669999788 
+time 4096 float32 sdpa_math fwd 0.028823142699997105 
+time 4096 float32 sdpa_math fwd+bwd 0.05926946639999642 
+time 4096 float32 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float32 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float16 dense fwd 0.021700221400004695 
+time 4096 float16 dense fwd+bwd 0.07975007890000825 
+time 4096 float16 tiled128 fwd 0.3429435731000069 
+time 4096 float16 tiled128 fwd+bwd 1.1793391603000032 
+time 4096 float16 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float16 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float16 sdpa_efficient fwd 0.0019632654000076855 
+time 4096 float16 sdpa_efficient fwd+bwd 0.008178886700005706 
+time 4096 float16 sdpa_math fwd 0.03194464020000396 
+time 4096 float16 sdpa_math fwd+bwd 0.061834876399996117 
+time 4096 float16 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 4096 float16 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float32 dense fwd 0.16966824820000284 
+time 8192 float32 dense fwd+bwd 0.5837435978000031 
+time 8192 float32 tiled128 fwd 1.8148032839000052 
+time 8192 float32 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float32 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float32 sdpa_efficient fwd 0.027716268300002865 
+time 8192 float32 sdpa_efficient fwd+bwd 0.10447664600000053 
+time 8192 float32 sdpa_math fwd 0.12404442549999431 
+time 8192 float32 sdpa_math fwd+bwd 0.2633208861000071 
+time 8192 float32 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float32 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float16 dense fwd 0.09008273040001313 
+time 8192 float16 dense fwd+bwd 0.33056102990000225 
+time 8192 float16 tiled128 fwd 1.8403170144999934 
+time 8192 float16 sdpa_flash fwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float16 sdpa_flash fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float16 sdpa_efficient fwd 0.010477125900007423 
+time 8192 float16 sdpa_efficient fwd+bwd 0.02518363440000826 
+time 8192 float16 sdpa_math fwd 0.13393299219999905 
+time 8192 float16 sdpa_math fwd+bwd 0.26415286020000506 
+time 8192 float16 sdpa_cudnn fwd None RuntimeError: No available kernel. Aborting execution.
+time 8192 float16 sdpa_cudnn fwd+bwd None RuntimeError: No available kernel. Aborting execution.
+/kaggle/working/repo/task2_attn/mqar.py:250: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"[{name}] u{u} loss {float(loss):.3f} dev K{k} mixed {ev.get(f'K{k}_mixed', {}).get('acc', float('nan')):.3f} "
+[dense_K4_mixed_s6304] u500 loss 2.478 dev K4 mixed 0.252 near 0.229 far 0.237
+[dense_K4_mixed_s6304] u1000 loss 1.691 dev K4 mixed 0.312 near 0.339 far 0.340
+[dense_K4_mixed_s6304] u1500 loss 0.004 dev K4 mixed 0.999 near 0.999 far 1.000
+[dense_K4_mixed_s6304] u2000 loss 0.002 dev K4 mixed 0.998 near 1.000 far 1.000
+[dense_K4_mixed_s6304] u3000 loss 0.001 dev K4 mixed 1.000 near 1.000 far 1.000
+[dense_K4_mixed_s6304] u4500 loss 0.000 dev K4 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6304] u500 loss 3.689 dev K8 mixed 0.128 near 0.126 far 0.116
+[dense_K8_mixed_s6304] u1000 loss 2.741 dev K8 mixed 0.127 near 0.124 far 0.133
+[dense_K8_mixed_s6304] u1500 loss 0.011 dev K8 mixed 1.000 near 0.997 far 1.000
+[dense_K8_mixed_s6304] u2000 loss 0.002 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6304] u3000 loss 0.001 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6304] u4500 loss 0.000 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K16_mixed_s6304] u500 loss 4.053 dev K16 mixed 0.062 near 0.063 far 0.062
+[dense_K16_mixed_s6304] u1000 loss 3.680 dev K16 mixed 0.065 near 0.065 far 0.064
+[dense_K16_mixed_s6304] u1500 loss 3.493 dev K16 mixed 0.061 near 0.067 far 0.063
+[dense_K16_mixed_s6304] u2000 loss 3.348 dev K16 mixed 0.061 near 0.068 far 0.062
+[dense_K16_mixed_s6304] u3000 loss 3.147 dev K16 mixed 0.067 near 0.064 far 0.060
+[dense_K16_mixed_s6304] u4500 loss 0.068 dev K16 mixed 0.995 near 0.994 far 0.996
+[dense_K16_near_s6304] u500 loss 3.842 dev K16 mixed 0.063 near 0.068 far 0.059
+[dense_K16_near_s6304] u1000 loss 3.257 dev K16 mixed 0.065 near 0.099 far 0.060
+[dense_K16_near_s6304] u1500 loss 0.003 dev K16 mixed 0.998 near 1.000 far 0.996
+[dense_K16_near_s6304] u2000 loss 0.001 dev K16 mixed 1.000 near 1.000 far 0.999
+[dense_K16_near_s6304] u3000 loss 0.001 dev K16 mixed 0.999 near 1.000 far 0.999
+[dense_K16_near_s6304] u4500 loss 0.000 dev K16 mixed 1.000 near 1.000 far 0.999
+[window_K4_near_s6304] u500 loss 1.818 dev K4 mixed 0.076 near 0.267 far 0.018
+[window_K4_near_s6304] u1000 loss 0.013 dev K4 mixed 0.258 near 0.997 far 0.015
+[window_K4_near_s6304] u1500 loss 0.002 dev K4 mixed 0.256 near 1.000 far 0.017
+[window_K4_near_s6304] u2000 loss 0.001 dev K4 mixed 0.259 near 1.000 far 0.012
+[window_K4_near_s6304] u3000 loss 0.001 dev K4 mixed 0.256 near 0.999 far 0.015
+[window_K4_near_s6304] u4500 loss 0.000 dev K4 mixed 0.254 near 1.000 far 0.014
+[window_K8_near_s6304] u500 loss 2.890 dev K8 mixed 0.049 near 0.132 far 0.015
+[window_K8_near_s6304] u1000 loss 0.014 dev K8 mixed 0.239 near 1.000 far 0.017
+[window_K8_near_s6304] u1500 loss 0.002 dev K8 mixed 0.239 near 1.000 far 0.015
+[window_K8_near_s6304] u2000 loss 0.001 dev K8 mixed 0.241 near 1.000 far 0.015
+[window_K8_near_s6304] u3000 loss 0.000 dev K8 mixed 0.239 near 1.000 far 0.015
+[window_K8_near_s6304] u4500 loss 0.000 dev K8 mixed 0.240 near 1.000 far 0.012
+[window_K16_near_s6304] u500 loss 3.729 dev K16 mixed 0.030 near 0.086 far 0.018
+[window_K16_near_s6304] u1000 loss 2.228 dev K16 mixed 0.094 near 0.418 far 0.015
+[window_K16_near_s6304] u1500 loss 0.002 dev K16 mixed 0.232 near 1.000 far 0.014
+[window_K16_near_s6304] u2000 loss 0.001 dev K16 mixed 0.232 near 1.000 far 0.016
+[window_K16_near_s6304] u3000 loss 0.001 dev K16 mixed 0.231 near 1.000 far 0.016
+[window_K16_near_s6304] u4500 loss 0.000 dev K16 mixed 0.231 near 1.000 far 0.015
+[window_K16_mixed_s6304] u500 loss 4.168 dev K16 mixed 0.012 near 0.017 far 0.017
+[window_K16_mixed_s6304] u1000 loss 4.152 dev K16 mixed 0.022 near 0.032 far 0.015
+[window_K16_mixed_s6304] u1500 loss 4.079 dev K16 mixed 0.037 near 0.074 far 0.016
+[window_K16_mixed_s6304] u2000 loss 4.023 dev K16 mixed 0.043 near 0.078 far 0.015
+[window_K16_mixed_s6304] u3000 loss 3.947 dev K16 mixed 0.042 near 0.072 far 0.012
+[window_K16_mixed_s6304] u4500 loss 3.948 dev K16 mixed 0.044 near 0.072 far 0.015
+[linear_K4_mixed_s6304] u500 loss 4.185 dev K4 mixed 0.019 near 0.016 far 0.013
+[linear_K4_mixed_s6304] u1000 loss 1.806 dev K4 mixed 0.269 near 0.257 far 0.244
+[linear_K4_mixed_s6304] u1500 loss 1.568 dev K4 mixed 0.243 near 0.245 far 0.239
+[linear_K4_mixed_s6304] u2000 loss 1.501 dev K4 mixed 0.245 near 0.248 far 0.251
+[linear_K4_mixed_s6304] u3000 loss 1.423 dev K4 mixed 0.248 near 0.249 far 0.255
+[linear_K4_mixed_s6304] u4500 loss 1.414 dev K4 mixed 0.245 near 0.238 far 0.254
+[linear_K8_mixed_s6304] u500 loss 4.181 dev K8 mixed 0.014 near 0.018 far 0.014
+[linear_K8_mixed_s6304] u1000 loss 3.107 dev K8 mixed 0.125 near 0.127 far 0.125
+[linear_K8_mixed_s6304] u1500 loss 2.393 dev K8 mixed 0.121 near 0.123 far 0.123
+[linear_K8_mixed_s6304] u2000 loss 2.234 dev K8 mixed 0.120 near 0.131 far 0.118
+[linear_K8_mixed_s6304] u3000 loss 2.148 dev K8 mixed 0.127 near 0.136 far 0.127
+[linear_K8_mixed_s6304] u4500 loss 2.136 dev K8 mixed 0.119 near 0.132 far 0.136
+[linear_K16_mixed_s6304] u500 loss 4.167 dev K16 mixed 0.013 near 0.017 far 0.017
+[linear_K16_mixed_s6304] u1000 loss 4.153 dev K16 mixed 0.020 near 0.013 far 0.016
+[linear_K16_mixed_s6304] u1500 loss 3.510 dev K16 mixed 0.062 near 0.067 far 0.063
+[linear_K16_mixed_s6304] u2000 loss 3.149 dev K16 mixed 0.061 near 0.066 far 0.067
+[linear_K16_mixed_s6304] u3000 loss 2.873 dev K16 mixed 0.061 near 0.058 far 0.061
+[linear_K16_mixed_s6304] u4500 loss 2.817 dev K16 mixed 0.063 near 0.061 far 0.058
+[dilated_K4_mixed_s6304] u500 loss 4.182 dev K4 mixed 0.021 near 0.016 far 0.017
+[dilated_K4_mixed_s6304] u1000 loss 2.482 dev K4 mixed 0.260 near 0.244 far 0.247
+[dilated_K4_mixed_s6304] u1500 loss 2.109 dev K4 mixed 0.255 near 0.244 far 0.268
+[dilated_K4_mixed_s6304] u2000 loss 1.786 dev K4 mixed 0.252 near 0.283 far 0.247
+[dilated_K4_mixed_s6304] u3000 loss 1.535 dev K4 mixed 0.279 near 0.268 far 0.272
+[dilated_K4_mixed_s6304] u4500 loss 1.449 dev K4 mixed 0.255 near 0.285 far 0.268
+[dilated_K16_mixed_s6304] u500 loss 4.168 dev K16 mixed 0.012 near 0.018 far 0.017
+[dilated_K16_mixed_s6304] u1000 loss 4.087 dev K16 mixed 0.058 near 0.055 far 0.055
+[dilated_K16_mixed_s6304] u1500 loss 3.863 dev K16 mixed 0.062 near 0.063 far 0.064
+[dilated_K16_mixed_s6304] u2000 loss 3.708 dev K16 mixed 0.060 near 0.061 far 0.065
+[dilated_K16_mixed_s6304] u3000 loss 3.527 dev K16 mixed 0.059 near 0.064 far 0.062
+[dilated_K16_mixed_s6304] u4500 loss 3.360 dev K16 mixed 0.059 near 0.060 far 0.066
+[hybrid_K16_mixed_s6304] u500 loss 4.171 dev K16 mixed 0.015 near 0.015 far 0.014
+[hybrid_K16_mixed_s6304] u1000 loss 4.157 dev K16 mixed 0.022 near 0.018 far 0.016
+[hybrid_K16_mixed_s6304] u1500 loss 4.157 dev K16 mixed 0.021 near 0.025 far 0.021
+[hybrid_K16_mixed_s6304] u2000 loss 3.455 dev K16 mixed 0.063 near 0.066 far 0.061
+[hybrid_K16_mixed_s6304] u3000 loss 3.009 dev K16 mixed 0.063 near 0.062 far 0.061
+[hybrid_K16_mixed_s6304] u4500 loss 2.863 dev K16 mixed 0.066 near 0.060 far 0.062
+[dense_K4_mixed_s6305] u500 loss 2.572 dev K4 mixed 0.241 near 0.238 far 0.243
+[dense_K4_mixed_s6305] u1000 loss 1.532 dev K4 mixed 0.352 near 0.370 far 0.378
+[dense_K4_mixed_s6305] u1500 loss 0.004 dev K4 mixed 1.000 near 0.999 far 0.999
+[dense_K4_mixed_s6305] u2000 loss 0.002 dev K4 mixed 1.000 near 1.000 far 0.999
+[dense_K4_mixed_s6305] u3000 loss 0.001 dev K4 mixed 1.000 near 1.000 far 0.999
+[dense_K4_mixed_s6305] u4500 loss 0.000 dev K4 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6305] u500 loss 3.580 dev K8 mixed 0.128 near 0.135 far 0.117
+[dense_K8_mixed_s6305] u1000 loss 2.647 dev K8 mixed 0.141 near 0.135 far 0.123
+[dense_K8_mixed_s6305] u1500 loss 0.011 dev K8 mixed 0.998 near 1.000 far 0.999
+[dense_K8_mixed_s6305] u2000 loss 0.002 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6305] u3000 loss 0.001 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6305] u4500 loss 0.000 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K16_mixed_s6305] u500 loss 4.012 dev K16 mixed 0.064 near 0.066 far 0.060
+[dense_K16_mixed_s6305] u1000 loss 3.646 dev K16 mixed 0.064 near 0.063 far 0.062
+[dense_K16_mixed_s6305] u1500 loss 3.372 dev K16 mixed 0.066 near 0.061 far 0.064
+[dense_K16_mixed_s6305] u2000 loss 3.197 dev K16 mixed 0.063 near 0.062 far 0.062
+[dense_K16_mixed_s6305] u3000 loss 3.040 dev K16 mixed 0.066 near 0.064 far 0.063
+[dense_K16_mixed_s6305] u4500 loss 2.899 dev K16 mixed 0.067 near 0.065 far 0.060
+[dense_K16_near_s6305] u500 loss 3.763 dev K16 mixed 0.059 near 0.074 far 0.056
+[dense_K16_near_s6305] u1000 loss 3.107 dev K16 mixed 0.069 near 0.137 far 0.051
+[dense_K16_near_s6305] u1500 loss 0.003 dev K16 mixed 0.997 near 1.000 far 0.993
+[dense_K16_near_s6305] u2000 loss 0.001 dev K16 mixed 0.999 near 1.000 far 0.997
+[dense_K16_near_s6305] u3000 loss 0.001 dev K16 mixed 1.000 near 1.000 far 0.997
+[dense_K16_near_s6305] u4500 loss 0.000 dev K16 mixed 0.999 near 1.000 far 0.999
+[window_K4_near_s6305] u500 loss 1.988 dev K4 mixed 0.085 near 0.279 far 0.017
+[window_K4_near_s6305] u1000 loss 0.011 dev K4 mixed 0.262 near 0.999 far 0.013
+[window_K4_near_s6305] u1500 loss 0.003 dev K4 mixed 0.266 near 0.998 far 0.015
+[window_K4_near_s6305] u2000 loss 0.001 dev K4 mixed 0.267 near 1.000 far 0.011
+[window_K4_near_s6305] u3000 loss 0.002 dev K4 mixed 0.263 near 1.000 far 0.015
+[window_K4_near_s6305] u4500 loss 0.000 dev K4 mixed 0.264 near 1.000 far 0.014
+[window_K8_near_s6305] u500 loss 2.844 dev K8 mixed 0.050 near 0.146 far 0.018
+[window_K8_near_s6305] u1000 loss 0.020 dev K8 mixed 0.236 near 0.999 far 0.015
+[window_K8_near_s6305] u1500 loss 0.002 dev K8 mixed 0.234 near 1.000 far 0.013
+[window_K8_near_s6305] u2000 loss 0.001 dev K8 mixed 0.232 near 1.000 far 0.014
+[window_K8_near_s6305] u3000 loss 0.000 dev K8 mixed 0.233 near 1.000 far 0.015
+[window_K8_near_s6305] u4500 loss 0.000 dev K8 mixed 0.234 near 1.000 far 0.016
+[window_K16_near_s6305] u500 loss 3.581 dev K16 mixed 0.032 near 0.080 far 0.014
+[window_K16_near_s6305] u1000 loss 0.056 dev K16 mixed 0.230 near 0.996 far 0.012
+[window_K16_near_s6305] u1500 loss 0.002 dev K16 mixed 0.231 near 1.000 far 0.014
+[window_K16_near_s6305] u2000 loss 0.001 dev K16 mixed 0.233 near 1.000 far 0.016
+[window_K16_near_s6305] u3000 loss 0.000 dev K16 mixed 0.231 near 1.000 far 0.013
+[window_K16_near_s6305] u4500 loss 0.000 dev K16 mixed 0.233 near 1.000 far 0.012
+[window_K16_mixed_s6305] u500 loss 4.176 dev K16 mixed 0.015 near 0.014 far 0.016
+[window_K16_mixed_s6305] u1000 loss 4.165 dev K16 mixed 0.018 near 0.034 far 0.016
+[window_K16_mixed_s6305] u1500 loss 4.086 dev K16 mixed 0.038 near 0.076 far 0.014
+[window_K16_mixed_s6305] u2000 loss 4.030 dev K16 mixed 0.042 near 0.071 far 0.016
+[window_K16_mixed_s6305] u3000 loss 3.936 dev K16 mixed 0.044 near 0.073 far 0.017
+[window_K16_mixed_s6305] u4500 loss 3.860 dev K16 mixed 0.038 near 0.070 far 0.012
+[linear_K4_mixed_s6305] u500 loss 4.160 dev K4 mixed 0.014 near 0.021 far 0.018
+[linear_K4_mixed_s6305] u1000 loss 1.708 dev K4 mixed 0.251 near 0.247 far 0.247
+[linear_K4_mixed_s6305] u1500 loss 1.587 dev K4 mixed 0.264 near 0.261 far 0.257
+[linear_K4_mixed_s6305] u2000 loss 1.551 dev K4 mixed 0.256 near 0.242 far 0.250
+[linear_K4_mixed_s6305] u3000 loss 1.458 dev K4 mixed 0.270 near 0.263 far 0.256
+[linear_K4_mixed_s6305] u4500 loss 1.448 dev K4 mixed 0.254 near 0.242 far 0.253
+[linear_K8_mixed_s6305] u500 loss 4.165 dev K8 mixed 0.018 near 0.015 far 0.017
+[linear_K8_mixed_s6305] u1000 loss 2.711 dev K8 mixed 0.129 near 0.120 far 0.122
+[linear_K8_mixed_s6305] u1500 loss 2.385 dev K8 mixed 0.122 near 0.131 far 0.120
+[linear_K8_mixed_s6305] u2000 loss 2.221 dev K8 mixed 0.117 near 0.133 far 0.132
+[linear_K8_mixed_s6305] u3000 loss 2.159 dev K8 mixed 0.128 near 0.136 far 0.130
+[linear_K8_mixed_s6305] u4500 loss 2.116 dev K8 mixed 0.125 near 0.146 far 0.129
+[linear_K16_mixed_s6305] u500 loss 4.176 dev K16 mixed 0.016 near 0.013 far 0.015
+[linear_K16_mixed_s6305] u1000 loss 3.978 dev K16 mixed 0.061 near 0.061 far 0.061
+[linear_K16_mixed_s6305] u1500 loss 3.255 dev K16 mixed 0.058 near 0.062 far 0.062
+[linear_K16_mixed_s6305] u2000 loss 3.036 dev K16 mixed 0.059 near 0.067 far 0.060
+[linear_K16_mixed_s6305] u3000 loss 2.900 dev K16 mixed 0.061 near 0.069 far 0.063
+[linear_K16_mixed_s6305] u4500 loss 2.815 dev K16 mixed 0.061 near 0.074 far 0.065
+[dilated_K4_mixed_s6305] u500 loss 4.157 dev K4 mixed 0.016 near 0.023 far 0.021
+[dilated_K4_mixed_s6305] u1000 loss 2.459 dev K4 mixed 0.254 near 0.261 far 0.246
+[dilated_K4_mixed_s6305] u1500 loss 2.015 dev K4 mixed 0.249 near 0.257 far 0.262
+[dilated_K4_mixed_s6305] u2000 loss 1.869 dev K4 mixed 0.229 near 0.237 far 0.246
+[dilated_K4_mixed_s6305] u3000 loss 1.612 dev K4 mixed 0.256 near 0.254 far 0.250
+[dilated_K4_mixed_s6305] u4500 loss 1.549 dev K4 mixed 0.263 near 0.257 far 0.244
+[dilated_K16_mixed_s6305] u500 loss 4.176 dev K16 mixed 0.016 near 0.014 far 0.015
+[dilated_K16_mixed_s6305] u1000 loss 4.033 dev K16 mixed 0.066 near 0.067 far 0.061
+[dilated_K16_mixed_s6305] u1500 loss 3.836 dev K16 mixed 0.060 near 0.071 far 0.061
+[dilated_K16_mixed_s6305] u2000 loss 3.692 dev K16 mixed 0.062 near 0.064 far 0.064
+[dilated_K16_mixed_s6305] u3000 loss 3.399 dev K16 mixed 0.062 near 0.067 far 0.061
+[dilated_K16_mixed_s6305] u4500 loss 3.204 dev K16 mixed 0.068 near 0.073 far 0.059
+[hybrid_K16_mixed_s6305] u500 loss 4.172 dev K16 mixed 0.014 near 0.013 far 0.013
+[hybrid_K16_mixed_s6305] u1000 loss 4.167 dev K16 mixed 0.015 near 0.019 far 0.019
+[hybrid_K16_mixed_s6305] u1500 loss 3.913 dev K16 mixed 0.059 near 0.061 far 0.060
+[hybrid_K16_mixed_s6305] u2000 loss 3.332 dev K16 mixed 0.064 near 0.064 far 0.062
+[hybrid_K16_mixed_s6305] u3000 loss 2.952 dev K16 mixed 0.062 near 0.064 far 0.065
+[hybrid_K16_mixed_s6305] u4500 loss 2.850 dev K16 mixed 0.066 near 0.066 far 0.057

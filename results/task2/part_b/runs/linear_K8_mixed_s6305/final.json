@@ -1,0 +1,124 @@
+{
+  "name": "linear_K8_mixed_s6305",
+  "kind": "linear",
+  "train_K": 8,
+  "train_regime": "mixed",
+  "seed": 6305,
+  "params": 462592,
+  "train_s": 184.1939842050001,
+  "test_eval_s": 5.444306296999912,
+  "test": {
+    "K4_near": {
+      "acc": 0.2509765625,
+      "queries": 4096,
+      "nll": 1.5586320971378882,
+      "pred_in_value_set": 1.0
+    },
+    "K4_far": {
+      "acc": 0.254150390625,
+      "queries": 4096,
+      "nll": 1.5490793376120564,
+      "pred_in_value_set": 1.0
+    },
+    "K4_mixed": {
+      "acc": 0.252685546875,
+      "queries": 4096,
+      "nll": 1.547450857460717,
+      "pred_in_value_set": 1.0
+    },
+    "K4_dist0-32": {
+      "acc": 0.2523117569352708,
+      "queries": 2271
+    },
+    "K4_dist32-64": {
+      "acc": 0.2507102272727273,
+      "queries": 2816
+    },
+    "K4_dist64-128": {
+      "acc": 0.26743075453677173,
+      "queries": 1047
+    },
+    "K4_dist128-256": {
+      "acc": 0.25105622359441016,
+      "queries": 6154
+    },
+    "K8_near": {
+      "acc": 0.1312255859375,
+      "queries": 8192,
+      "nll": 2.1236933400214184,
+      "pred_in_value_set": 1.0
+    },
+    "K8_far": {
+      "acc": 0.12451171875,
+      "queries": 8192,
+      "nll": 2.129424063808983,
+      "pred_in_value_set": 1.0
+    },
+    "K8_mixed": {
+      "acc": 0.1236572265625,
+      "queries": 8192,
+      "nll": 2.1279012204759056,
+      "pred_in_value_set": 1.0
+    },
+    "K8_dist0-32": {
+      "acc": 0.12309207287050714,
+      "queries": 4062
+    },
+    "K8_dist32-64": {
+      "acc": 0.13183871507445208,
+      "queries": 5977
+    },
+    "K8_dist64-128": {
+      "acc": 0.1301827909050379,
+      "queries": 2243
+    },
+    "K8_dist128-256": {
+      "acc": 0.12428827070115503,
+      "queries": 12294
+    },
+    "K16_near": {
+      "acc": 0.06353759765625,
+      "queries": 16384,
+      "nll": 3.653815230787586,
+      "pred_in_value_set": 1.0
+    },
+    "K16_far": {
+      "acc": 0.06207275390625,
+      "queries": 16384,
+      "nll": 3.5822852124219935,
+      "pred_in_value_set": 1.0
+    },
+    "K16_mixed": {
+      "acc": 0.063720703125,
+      "queries": 16384,
+      "nll": 3.6067868274585635,
+      "pred_in_value_set": 1.0
+    },
+    "K16_dist0-32": {
+      "acc": 0.03325901151988109,
+      "queries": 5382
+    },
+    "K16_dist32-64": {
+      "acc": 0.0712054965646471,
+      "queries": 14409
+    },
+    "K16_dist64-128": {
+      "acc": 0.06746784735399536,
+      "queries": 4743
+    },
+    "K16_dist128-256": {
+      "acc": 0.06405881875050776,
+      "queries": 24618
+    }
+  },
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "huggingface_hub": "0.36.2"
+  },
+  "peak_gpu_gb": 3.58353408
+}

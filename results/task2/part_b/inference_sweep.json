@@ -1,0 +1,214 @@
+{
+  "rows": [
+    {
+      "T": 256,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dense_sdpa_causal",
+      "mean_s": 0.0002749388000665931,
+      "std_s": 9.11884197246509e-06,
+      "peak_extra_gb": 0.001048576
+    },
+    {
+      "T": 256,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "window64_dense_bool_mask",
+      "mean_s": 0.0005776847999641177,
+      "std_s": 1.8299488782360827e-05,
+      "peak_extra_gb": 0.001376256
+    },
+    {
+      "T": 256,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dilated_dense_bool_mask",
+      "mean_s": 0.0007778823999160522,
+      "std_s": 4.190782773015578e-05,
+      "peak_extra_gb": 0.002359296
+    },
+    {
+      "T": 256,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "linear_cumsum_prefix",
+      "mean_s": 0.0009914135999679274,
+      "std_s": 8.653382664571757e-06,
+      "peak_extra_gb": 0.069206016
+    },
+    {
+      "T": 256,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "hybrid",
+      "mean_s": 0.001523375400029181,
+      "std_s": 2.8543716796168537e-05,
+      "peak_extra_gb": 0.070254592
+    },
+    {
+      "T": 1024,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dense_sdpa_causal",
+      "mean_s": 0.002718816400010837,
+      "std_s": 4.4417898017161086e-05,
+      "peak_extra_gb": 0.004194304
+    },
+    {
+      "T": 1024,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "window64_dense_bool_mask",
+      "mean_s": 0.005356361400026799,
+      "std_s": 1.4699155243314141e-05,
+      "peak_extra_gb": 0.009437184
+    },
+    {
+      "T": 1024,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dilated_dense_bool_mask",
+      "mean_s": 0.005788431699966168,
+      "std_s": 1.4629025230526895e-05,
+      "peak_extra_gb": 0.025165824
+    },
+    {
+      "T": 1024,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "linear_cumsum_prefix",
+      "mean_s": 0.0032956032999663875,
+      "std_s": 5.964074407099753e-05,
+      "peak_extra_gb": 0.276824064
+    },
+    {
+      "T": 1024,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "hybrid",
+      "mean_s": 0.005763780199959001,
+      "std_s": 7.508710189939778e-05,
+      "peak_extra_gb": 0.281018368
+    },
+    {
+      "T": 4096,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dense_sdpa_causal",
+      "mean_s": 0.01865519689995381,
+      "std_s": 8.298211747525481e-05,
+      "peak_extra_gb": 0.016777216
+    },
+    {
+      "T": 4096,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "window64_dense_bool_mask",
+      "mean_s": 0.04190432679997684,
+      "std_s": 0.0002923491035675827,
+      "peak_extra_gb": 0.100663296
+    },
+    {
+      "T": 4096,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dilated_dense_bool_mask",
+      "mean_s": 0.04744399650003288,
+      "std_s": 0.00027752438278761055,
+      "peak_extra_gb": 0.352321536
+    },
+    {
+      "T": 4096,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "linear_cumsum_prefix",
+      "mean_s": 0.013293960400051218,
+      "std_s": 1.7527158535731696e-05,
+      "peak_extra_gb": 1.107296256
+    },
+    {
+      "T": 4096,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "hybrid",
+      "mean_s": 0.055347389100006694,
+      "std_s": 0.00027348178125528286,
+      "peak_extra_gb": 1.124073472
+    },
+    {
+      "T": 8192,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dense_sdpa_causal",
+      "mean_s": 0.07237497759997495,
+      "std_s": 0.0002694239892442846,
+      "peak_extra_gb": 0.033554432
+    },
+    {
+      "T": 8192,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "window64_dense_bool_mask",
+      "mean_s": 0.17093168330006847,
+      "std_s": 0.0002619934325000699,
+      "peak_extra_gb": 0.369098752
+    },
+    {
+      "T": 8192,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "dilated_dense_bool_mask",
+      "mean_s": 0.19184789369996907,
+      "std_s": 0.00028269641177249087,
+      "peak_extra_gb": 1.375731712
+    },
+    {
+      "T": 8192,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "linear_cumsum_prefix",
+      "mean_s": 0.02665837690005901,
+      "std_s": 7.407593683919648e-05,
+      "peak_extra_gb": 2.214592512
+    },
+    {
+      "T": 8192,
+      "B": 8,
+      "H": 4,
+      "d": 32,
+      "op": "hybrid",
+      "mean_s": 0.19730089249992488,
+      "std_s": 0.00047059205020254924,
+      "peak_extra_gb": 2.248146944
+    }
+  ],
+  "note": "forward only, FP32, random q/k/v; window and dilated use a dense boolean mask (T x T) with SDPA, linear attention materialises the B x H x T x d x d prefix tensor",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "1",
+    "huggingface_hub": "0.36.2"
+  }
+}

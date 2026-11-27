@@ -1,0 +1,1881 @@
+{
+  "B": 2,
+  "H": 4,
+  "d": 64,
+  "lengths": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "huggingface_hub": "0.36.2"
+  },
+  "seed": 6304,
+  "reference": "dense FP32 attention (explicit scores) with autograd",
+  "tiled_note": "Python loops over 128x128 tiles with online softmax in FP32 accumulators; backward via autograd (stores per-tile intermediates); not a fused kernel",
+  "rows": [
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0007912166999972214,
+        "std": 0.00010610688261186378,
+        "median": 0.000767754500003548,
+        "min": 0.0006729689999929178,
+        "max": 0.001041730999986612,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.007954432,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0025832793000006406,
+        "std": 0.0001394272182314801,
+        "median": 0.002580950000009352,
+        "min": 0.002442557999984274,
+        "max": 0.002935773999979574,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.01738752,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0034343567000007626,
+        "std": 0.0003793452727514553,
+        "median": 0.003490250499993408,
+        "min": 0.002956358000005821,
+        "max": 0.0041107400000441885,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.004478976,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.008474091799996586,
+        "std": 0.000427491385690411,
+        "median": 0.008359322999979213,
+        "min": 0.008062835000032464,
+        "max": 0.00946524800002635,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.008489984,
+      "peak_reserved_gb": 0.054525952
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0002236429999925349,
+        "std": 2.139954418396986e-05,
+        "median": 0.00022093049997806702,
+        "min": 0.00019914699998935248,
+        "max": 0.00025410599999986516,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.002097152,
+      "peak_reserved_gb": 0.046137344
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0008835503999932825,
+        "std": 0.00018343762890471053,
+        "median": 0.0007977825000295979,
+        "min": 0.0007758889999536223,
+        "max": 0.00135011999998369,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.004743168,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0006440861000100995,
+        "std": 5.39821175621593e-05,
+        "median": 0.0006257430000289332,
+        "min": 0.0005879249999907188,
+        "max": 0.0007622090000154458,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.007080448,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0016220782000004874,
+        "std": 0.00016231312079254917,
+        "median": 0.0016218410000021777,
+        "min": 0.001304009000023143,
+        "max": 0.001959648999957153,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.012058624,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0009371842000177822,
+        "std": 0.00015097605880624092,
+        "median": 0.0008989325000072768,
+        "min": 0.0007856500000116284,
+        "max": 0.0013080190000209768,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.004009984,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0025900558999865098,
+        "std": 0.00025982062694373766,
+        "median": 0.002480209999987437,
+        "min": 0.0023588079999967704,
+        "max": 0.003175447999979042,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.008728576,
+      "peak_reserved_gb": 0.054525952
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0037327917999959936,
+        "std": 0.00028969081060668437,
+        "median": 0.00369457949997809,
+        "min": 0.0034060639999893283,
+        "max": 0.004304208000007748,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.00408576,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.009458725099995036,
+        "std": 0.000531707015856115,
+        "median": 0.009377876000002061,
+        "min": 0.008764079999991736,
+        "max": 0.010386122999989311,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.0090112,
+      "peak_reserved_gb": 0.054525952
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.00025762279999526073,
+        "std": 5.783524583537381e-05,
+        "median": 0.0002531014999931358,
+        "min": 0.00019400399997948625,
+        "max": 0.0003473130000202218,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.001048576,
+      "peak_reserved_gb": 0.044040192
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.000830826200001411,
+        "std": 9.071853252240488e-05,
+        "median": 0.0008193830000209346,
+        "min": 0.0007222759999763184,
+        "max": 0.001041256999997131,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.002638336,
+      "peak_reserved_gb": 0.046137344
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0008216842000024372,
+        "std": 0.0001423172398157118,
+        "median": 0.0007676985000273362,
+        "min": 0.0007016609999936918,
+        "max": 0.0011515420000023369,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.00786688,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0019680962999984787,
+        "std": 0.00018641266290625688,
+        "median": 0.0019316979999928208,
+        "min": 0.0017647390000092855,
+        "max": 0.0024443540000333996,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.011010048,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 256,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.001074119000003293,
+        "std": 0.00013284765252507787,
+        "median": 0.0010054130000298755,
+        "min": 0.0009701829999926304,
+        "max": 0.0013481670000032864,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.028622848,
+      "peak_reserved_gb": 0.07340032
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0031001123000066856,
+        "std": 0.0003084555971737599,
+        "median": 0.003004204500001606,
+        "min": 0.0028976049999869247,
+        "max": 0.003960677999998552,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.06426624,
+      "peak_reserved_gb": 0.119537664
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.008514594400003262,
+        "std": 0.000392983700218547,
+        "median": 0.008458732999997665,
+        "min": 0.007917488000032336,
+        "max": 0.00914573899996185,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.006834176,
+      "peak_reserved_gb": 0.054525952
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.022692197199990004,
+        "std": 0.0010591419759528049,
+        "median": 0.022542346499960786,
+        "min": 0.02132949499997494,
+        "max": 0.02454181199999539,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.02200064,
+      "peak_reserved_gb": 0.071303168
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0003381423999940125,
+        "std": 8.450912798709491e-05,
+        "median": 0.0003164344999788682,
+        "min": 0.00028722199999720033,
+        "max": 0.0005758140000011736,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.004194304,
+      "peak_reserved_gb": 0.0524288
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0011842227999864009,
+        "std": 0.0001888001565337237,
+        "median": 0.0011198829999727877,
+        "min": 0.001074294000034115,
+        "max": 0.0017067469999574314,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.009486336,
+      "peak_reserved_gb": 0.056623104
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.000882619800017892,
+        "std": 0.00016669147711954497,
+        "median": 0.0008466685000030338,
+        "min": 0.0007709559999966586,
+        "max": 0.0013448130000028868,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.024121856,
+      "peak_reserved_gb": 0.075497472
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0016386457000066913,
+        "std": 0.00019638628645492543,
+        "median": 0.001586252500004548,
+        "min": 0.0014853239999865764,
+        "max": 0.002156606000028205,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.040894464,
+      "peak_reserved_gb": 0.077594624
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0010617149000040627,
+        "std": 9.879509157446035e-05,
+        "median": 0.0010491869999782466,
+        "min": 0.0009766819999867948,
+        "max": 0.0013227809999989404,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.014442496,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0026812381000183906,
+        "std": 0.00026999675209161587,
+        "median": 0.0026000585000076626,
+        "min": 0.0023263730000167016,
+        "max": 0.003292229999999563,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.032268288,
+      "peak_reserved_gb": 0.071303168
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.010305350900000575,
+        "std": 0.00048475643430896355,
+        "median": 0.010178148999955283,
+        "min": 0.009592114000042784,
+        "max": 0.011167380999950183,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.005134336,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.027028416499990725,
+        "std": 0.001403521427336671,
+        "median": 0.026647608999979866,
+        "min": 0.02538111299998036,
+        "max": 0.029795493999984046,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.02412544,
+      "peak_reserved_gb": 0.071303168
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.00033273979999535184,
+        "std": 8.402480573384266e-05,
+        "median": 0.0003108899999801906,
+        "min": 0.00026450799998656294,
+        "max": 0.000561492000031194,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.002097152,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.000850528200004419,
+        "std": 0.00016943294213845803,
+        "median": 0.0007949650000114161,
+        "min": 0.0007309089999694152,
+        "max": 0.001309797000033086,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.005276672,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0011342609000053016,
+        "std": 0.0003186052489218064,
+        "median": 0.0010526190000064162,
+        "min": 0.0009313770000289878,
+        "max": 0.002025983000010001,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.02569472,
+      "peak_reserved_gb": 0.075497472
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0018484590000014123,
+        "std": 0.00035866817716051085,
+        "median": 0.001758227500005205,
+        "min": 0.0016325360000450928,
+        "max": 0.0028546579999897403,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.038797312,
+      "peak_reserved_gb": 0.075497472
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 512,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.002840971699998818,
+        "std": 0.00015819234602086689,
+        "median": 0.0027777395000043725,
+        "min": 0.0027534720000517154,
+        "max": 0.003279678000012609,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.108101632,
+      "peak_reserved_gb": 0.148897792
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.009065798599988285,
+        "std": 0.0002748826137955849,
+        "median": 0.008978906000010056,
+        "min": 0.008911409999996067,
+        "max": 0.009838892999994187,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.24649728,
+      "peak_reserved_gb": 0.297795584
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.02748003159999257,
+        "std": 0.0029741499079052026,
+        "median": 0.027533214999976963,
+        "min": 0.02324906500001589,
+        "max": 0.031466227000009894,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.012077056,
+      "peak_reserved_gb": 0.048234496
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.07427488730000391,
+        "std": 0.005856799255481301,
+        "median": 0.07307353350000767,
+        "min": 0.06850431699996307,
+        "max": 0.08688819500002865,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.065033216,
+      "peak_reserved_gb": 0.119537664
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0005997734999994009,
+        "std": 6.512450088940666e-05,
+        "median": 0.0005845860000022185,
+        "min": 0.0005327830000396716,
+        "max": 0.0007157669999742211,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.008388608,
+      "peak_reserved_gb": 0.04194304
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0023419464999960837,
+        "std": 0.00010812205460621107,
+        "median": 0.002299845499976527,
+        "min": 0.0022745200000144905,
+        "max": 0.0026339749999806372,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.018972672,
+      "peak_reserved_gb": 0.065011712
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0021465128999921036,
+        "std": 0.00019455953552127754,
+        "median": 0.002091092499995284,
+        "min": 0.002043688000014754,
+        "max": 0.002695606999964184,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.088089088,
+      "peak_reserved_gb": 0.148897792
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.004041335500005516,
+        "std": 0.00024422139773148753,
+        "median": 0.0039676945000053365,
+        "min": 0.003912838000019292,
+        "max": 0.00472576999999319,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.148897792,
+      "peak_reserved_gb": 0.211812352
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.00159620320000613,
+        "std": 0.00016484978287920833,
+        "median": 0.0015459090000149445,
+        "min": 0.0015300570000249536,
+        "max": 0.002064197000038348,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.054575104,
+      "peak_reserved_gb": 0.09437184
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.005360967199993638,
+        "std": 0.0002315950790195874,
+        "median": 0.0053329390000271815,
+        "min": 0.0051881780000258,
+        "max": 0.005995286999961991,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.12378112,
+      "peak_reserved_gb": 0.182452224
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.028365245799994908,
+        "std": 0.0010608480314264232,
+        "median": 0.02860388600001329,
+        "min": 0.027161163000016586,
+        "max": 0.030475271000000248,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.007358464,
+      "peak_reserved_gb": 0.056623104
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.08479927990000533,
+        "std": 0.0021812586276674546,
+        "median": 0.08467737449998936,
+        "min": 0.08110427999997682,
+        "max": 0.08901869900000747,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.076829696,
+      "peak_reserved_gb": 0.12582912
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0003009789999964596,
+        "std": 0.00010611575864466683,
+        "median": 0.00027141499995764207,
+        "min": 0.0002381179999701999,
+        "max": 0.000595727000018087,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.004194304,
+      "peak_reserved_gb": 0.050331648
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0009619724000060614,
+        "std": 0.00027558281849426506,
+        "median": 0.0008737705000214646,
+        "min": 0.0008340069999803745,
+        "max": 0.0017398670000261518,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.010553344,
+      "peak_reserved_gb": 0.056623104
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0024291301999937787,
+        "std": 0.00022120829573207766,
+        "median": 0.0023606835000009596,
+        "min": 0.0023041429999466345,
+        "max": 0.003049207000003662,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.091234816,
+      "peak_reserved_gb": 0.13631488
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.004412702500007981,
+        "std": 0.00023263156283556975,
+        "median": 0.004330313499991689,
+        "min": 0.004275346999975227,
+        "max": 0.005064845000049445,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.144703488,
+      "peak_reserved_gb": 0.201326592
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 1024,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.010384956600000805,
+        "std": 0.00021860087771680055,
+        "median": 0.01030745049999382,
+        "min": 0.010255399000016041,
+        "max": 0.01097568299996965,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.419627008,
+      "peak_reserved_gb": 0.484442112
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.03494297230000143,
+        "std": 0.00029670965382444904,
+        "median": 0.03483099450002669,
+        "min": 0.03456066100000044,
+        "max": 0.035544286999993346,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.96485376,
+      "peak_reserved_gb": 1.008730112
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.13342076010001164,
+        "std": 0.0032693678029978405,
+        "median": 0.13379384150002238,
+        "min": 0.12753037300001324,
+        "max": 0.13841984999999113,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.022562816,
+      "peak_reserved_gb": 0.071303168
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.28728101789999416,
+        "std": 0.021971618569109244,
+        "median": 0.2786306300000092,
+        "min": 0.2646153449999815,
+        "max": 0.326295282999979,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.216972288,
+      "peak_reserved_gb": 0.281018368
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.003871861200013882,
+        "std": 0.00011409369668337595,
+        "median": 0.0038366555000379776,
+        "min": 0.0036641120000240335,
+        "max": 0.004006361999984165,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.016777216,
+      "peak_reserved_gb": 0.06291456
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.01079238120000241,
+        "std": 0.0035880082797256707,
+        "median": 0.010966997499991749,
+        "min": 0.006994114000008267,
+        "max": 0.014466710000021976,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.037945344,
+      "peak_reserved_gb": 0.085983232
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.007670641999987992,
+        "std": 0.00057244118037758,
+        "median": 0.007481230499990943,
+        "min": 0.00740821399995184,
+        "max": 0.009294979999992847,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.335561216,
+      "peak_reserved_gb": 0.400556032
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.015190456999988555,
+        "std": 0.0005452553067871659,
+        "median": 0.015288828499990359,
+        "min": 0.014349159999994754,
+        "max": 0.01637942600001452,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.56623104,
+      "peak_reserved_gb": 0.631242752
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.005645400899993547,
+        "std": 0.00023736909840363693,
+        "median": 0.005551991499999076,
+        "min": 0.005508448999989923,
+        "max": 0.006199087999959829,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.211910656,
+      "peak_reserved_gb": 0.274726912
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.02007378529999073,
+        "std": 0.00026376350636852266,
+        "median": 0.019985780499979455,
+        "min": 0.019839785999977266,
+        "max": 0.02078609399995912,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.484540416,
+      "peak_reserved_gb": 0.610271232
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.09343664769999123,
+        "std": 0.0037715375293094506,
+        "median": 0.09209196449998558,
+        "min": 0.08952978199999961,
+        "max": 0.10310541100000137,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.012601344,
+      "peak_reserved_gb": 0.092274688
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.3768803966999883,
+        "std": 0.06563592555447371,
+        "median": 0.39967343549997736,
+        "min": 0.2547793069999784,
+        "max": 0.4472436369999855,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.272831488,
+      "peak_reserved_gb": 0.350224384
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0009914766999884251,
+        "std": 3.7250509534084593e-05,
+        "median": 0.000983497999982319,
+        "min": 0.0009533229999760806,
+        "max": 0.0010857469999905334,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.008388608,
+      "peak_reserved_gb": 0.08388608
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.0038754273999984435,
+        "std": 6.757428766089715e-05,
+        "median": 0.0038618960000178504,
+        "min": 0.003796262999969713,
+        "max": 0.004039451999972243,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.021106688,
+      "peak_reserved_gb": 0.085983232
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.008748897800001033,
+        "std": 0.0008296540078278885,
+        "median": 0.008388486999962197,
+        "min": 0.008370442000000367,
+        "max": 0.010879083000020273,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.341852672,
+      "peak_reserved_gb": 0.400556032
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.016090936600011218,
+        "std": 0.00028402874287086825,
+        "median": 0.016033333500018898,
+        "min": 0.01584813900001336,
+        "max": 0.016875451999965208,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.557842432,
+      "peak_reserved_gb": 0.631242752
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 2048,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.04099436879999985,
+        "std": 0.0008936802704455167,
+        "median": 0.04085825449999447,
+        "min": 0.03993498500000214,
+        "max": 0.04340007799999057,
+        "n": 10
+      },
+      "peak_alloc_gb": 1.652948992,
+      "peak_reserved_gb": 2.246049792
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.1365845965999938,
+        "std": 0.0009989678608547786,
+        "median": 0.1363227064999819,
+        "min": 0.135768392999978,
+        "max": 0.13921532699998806,
+        "n": 10
+      },
+      "peak_alloc_gb": 3.81714432,
+      "peak_reserved_gb": 4.406116352
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.41018683939999506,
+        "std": 0.12139474378027502,
+        "median": 0.35492861899999184,
+        "min": 0.3018540319999943,
+        "max": 0.6046101640000074,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.043534336,
+      "peak_reserved_gb": 0.117440512
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 1.0948380431000089,
+        "std": 0.2503641950732909,
+        "median": 0.9549972705000016,
+        "min": 0.9243045440000515,
+        "max": 1.66368753200004,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.776092672,
+      "peak_reserved_gb": 0.876609536
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.006169705200005637,
+        "std": 0.0006615082927758591,
+        "median": 0.006308861000007937,
+        "min": 0.005084630999988349,
+        "max": 0.006860254999992321,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.033554432,
+      "peak_reserved_gb": 0.1048576
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.02627726669999788,
+        "std": 0.000341925753450711,
+        "median": 0.02624912199999585,
+        "min": 0.025839822000023105,
+        "max": 0.026981460999991214,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.075890688,
+      "peak_reserved_gb": 0.148897792
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.028823142699997105,
+        "std": 0.0007656237163852413,
+        "median": 0.028875559499994097,
+        "min": 0.027222526000002745,
+        "max": 0.030161299999974744,
+        "n": 10
+      },
+      "peak_alloc_gb": 1.308656128,
+      "peak_reserved_gb": 1.428160512
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.05926946639999642,
+        "std": 0.0009187034551153018,
+        "median": 0.05933593449998398,
+        "min": 0.05758637099995667,
+        "max": 0.060863824000023214,
+        "n": 10
+      },
+      "peak_alloc_gb": 2.206203904,
+      "peak_reserved_gb": 2.350907392
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.021700221400004695,
+        "std": 0.00034714263123167695,
+        "median": 0.02180687750001198,
+        "min": 0.02094147600001861,
+        "max": 0.022127230999956282,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.834863104,
+      "peak_reserved_gb": 0.903872512
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.07975007890000825,
+        "std": 0.0003406085443071718,
+        "median": 0.07983059200000753,
+        "min": 0.07924729399996977,
+        "max": 0.08019046499998694,
+        "n": 10
+      },
+      "peak_alloc_gb": 1.916993536,
+      "peak_reserved_gb": 2.246049792
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.3429435731000069,
+        "std": 0.01239546466403481,
+        "median": 0.33470822400002476,
+        "min": 0.332060365000018,
+        "max": 0.3605718260000117,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.023087104,
+      "peak_reserved_gb": 0.11534336
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 1.1793391603000032,
+        "std": 0.20860707716743485,
+        "median": 1.0588910694999925,
+        "min": 0.998732141000005,
+        "max": 1.511379911000006,
+        "n": 10
+      },
+      "peak_alloc_gb": 1.02237696,
+      "peak_reserved_gb": 1.109393408
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.0019632654000076855,
+        "std": 3.113864395979286e-05,
+        "median": 0.00195705799998791,
+        "min": 0.0019200880000198595,
+        "max": 0.0020155640000325548,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.016777216,
+      "peak_reserved_gb": 0.1048576
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.008178886700005706,
+        "std": 0.00011411937553937703,
+        "median": 0.008155361500001845,
+        "min": 0.008049674999995204,
+        "max": 0.008443351000039456,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.042213376,
+      "peak_reserved_gb": 0.106954752
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.03194464020000396,
+        "std": 0.0007018629796533235,
+        "median": 0.03196196000001805,
+        "min": 0.03055289299999231,
+        "max": 0.033461650999981885,
+        "n": 10
+      },
+      "peak_alloc_gb": 1.32123904,
+      "peak_reserved_gb": 1.407188992
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.061834876399996117,
+        "std": 0.00034869950631584093,
+        "median": 0.06184330299998919,
+        "min": 0.06143713699998443,
+        "max": 0.06247491499999569,
+        "n": 10
+      },
+      "peak_alloc_gb": 2.189426688,
+      "peak_reserved_gb": 2.350907392
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 4096,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.16966824820000284,
+        "std": 0.002999598310514886,
+        "median": 0.16885680199999342,
+        "min": 0.16771288500001447,
+        "max": 0.1780145490000109,
+        "n": 10
+      },
+      "peak_alloc_gb": 6.560677888,
+      "peak_reserved_gb": 8.768192512
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.5837435978000031,
+        "std": 0.027589874583163664,
+        "median": 0.5759073199999989,
+        "min": 0.5716201179999985,
+        "max": 0.6620334009999738,
+        "n": 10
+      },
+      "peak_alloc_gb": 15.18403584,
+      "peak_reserved_gb": 15.374221312
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 1.8148032839000052,
+        "std": 0.4438888062808643,
+        "median": 2.085083913999995,
+        "min": 1.1684002929999906,
+        "max": 2.180294607999997,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.085477376,
+      "peak_reserved_gb": 0.2097152
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "skipped": "python tiled backward through autograd at L=8192 skipped (time)"
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.027716268300002865,
+        "std": 0.002354620077123487,
+        "median": 0.02855886950001718,
+        "min": 0.02506083899999112,
+        "max": 0.030418833999988237,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.067108864,
+      "peak_reserved_gb": 0.18874368
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.10447664600000053,
+        "std": 0.0012681230093009104,
+        "median": 0.10469595600000048,
+        "min": 0.1021410019999962,
+        "max": 0.10619466500003227,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.151781376,
+      "peak_reserved_gb": 0.274726912
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.12404442549999431,
+        "std": 0.0009514326150669261,
+        "median": 0.12388308449999386,
+        "min": 0.1225156119999724,
+        "max": 0.12548232900002176,
+        "n": 10
+      },
+      "peak_alloc_gb": 5.167448576,
+      "peak_reserved_gb": 5.433720832
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.2633208861000071,
+        "std": 0.0009410701689854564,
+        "median": 0.26363308500000926,
+        "min": 0.26154547000004413,
+        "max": 0.26490007699999296,
+        "n": 10
+      },
+      "peak_alloc_gb": 8.707375104,
+      "peak_reserved_gb": 9.187622912
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float32",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.09008273040001313,
+        "std": 0.0008916339903046169,
+        "median": 0.08982894800001873,
+        "min": 0.08923265700002503,
+        "max": 0.09251919400003317,
+        "n": 10
+      },
+      "peak_alloc_gb": 3.313893376,
+      "peak_reserved_gb": 4.427087872
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "dense",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.33056102990000225,
+        "std": 0.0012346340333864098,
+        "median": 0.330274717500032,
+        "min": 0.328830183999969,
+        "max": 0.333464030000016,
+        "n": 10
+      },
+      "peak_alloc_gb": 7.625637888,
+      "peak_reserved_gb": 9.795796992
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 1.8403170144999934,
+        "std": 0.24789506645192164,
+        "median": 1.9699899349999725,
+        "min": 1.3976684190000128,
+        "max": 2.0751977879999686,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.044058624,
+      "peak_reserved_gb": 0.161480704
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "tiled128",
+      "mode": "fwd+bwd",
+      "skipped": "python tiled backward through autograd at L=8192 skipped (time)"
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_flash",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.010477125900007423,
+        "std": 7.709885656830083e-05,
+        "median": 0.010500231000037274,
+        "min": 0.010345007000012174,
+        "max": 0.010608778000005259,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.033554432,
+      "peak_reserved_gb": 0.14680064
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_efficient",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.02518363440000826,
+        "std": 0.000341473367779912,
+        "median": 0.02529805700001475,
+        "min": 0.02459193800001458,
+        "max": 0.025678217999995923,
+        "n": 10
+      },
+      "peak_alloc_gb": 0.084426752,
+      "peak_reserved_gb": 0.169869312
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd",
+      "time_s": {
+        "mean": 0.13393299219999905,
+        "std": 0.0015478142203392464,
+        "median": 0.1338552309999841,
+        "min": 0.13182089100001804,
+        "max": 0.13738241900000503,
+        "n": 10
+      },
+      "peak_alloc_gb": 5.1926144,
+      "peak_reserved_gb": 5.433720832
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_math",
+      "mode": "fwd+bwd",
+      "time_s": {
+        "mean": 0.26415286020000506,
+        "std": 0.0009212029669560333,
+        "median": 0.2637651655000184,
+        "min": 0.26352032099998723,
+        "max": 0.26652785800001766,
+        "n": 10
+      },
+      "peak_alloc_gb": 8.673820672,
+      "peak_reserved_gb": 9.187622912
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    {
+      "L": 8192,
+      "dtype": "float16",
+      "impl": "sdpa_cudnn",
+      "mode": "fwd+bwd",
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    }
+  ]
+}

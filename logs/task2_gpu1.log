@@ -1,0 +1,143 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795808158.005674     172 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+validate KV-2048-end-0-00 0.1640625 True
+validate KV-2048-end-2-00 0.1640625 True
+validate KV-2048-end-8-00 0.1640625 True
+validate KV-2048-middle-0-00 0.1640625 True
+validate KV-2048-middle-2-00 0.1640625 True
+validate KV-2048-middle-8-00 0.1640625 True
+[kv] 10/180 full=1.00 sink_recent=1.00 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=1.00
+[kv] 20/180 full=1.00 sink_recent=1.00 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=1.00
+[kv] 30/180 full=1.00 sink_recent=1.00 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=1.00
+[kv] 40/180 full=1.00 sink_recent=0.75 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=1.00
+[kv] 50/180 full=1.00 sink_recent=0.60 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=1.00
+[kv] 60/180 full=1.00 sink_recent=0.50 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.97
+[kv] 70/180 full=1.00 sink_recent=0.43 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.97
+[kv] 80/180 full=1.00 sink_recent=0.38 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.97
+[kv] 90/180 full=1.00 sink_recent=0.33 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 100/180 full=1.00 sink_recent=0.40 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 110/180 full=1.00 sink_recent=0.45 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 120/180 full=1.00 sink_recent=0.50 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 130/180 full=1.00 sink_recent=0.46 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 140/180 full=1.00 sink_recent=0.43 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 150/180 full=1.00 sink_recent=0.40 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 160/180 full=1.00 sink_recent=0.38 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 170/180 full=1.00 sink_recent=0.35 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+[kv] 180/180 full=1.00 sink_recent=0.33 qa_evict=1.00 int4_token=0.00 int4_kivi=1.00 hybrid=0.98
+sys 1 2048 kivi 0.025149862500006746 0.013460274100020797 0.050818946800018236 0.05968332090005788
+sys 1 2048 token 0.01927221239998289 0.013695261600082631 0.051633258400011074 0.06239525150001555
+sys 1 4096 kivi 0.02492275790000349 0.01410211639999943 0.05296442190003745 0.058089579800002865
+sys 1 4096 token 0.021442139199984923 0.010860874799982411 0.04773345930002506 0.06058332780005458
+sys 8 2048 kivi 0.06522816179997334 0.03688228899998194 0.11320371079998495 0.1500602586000241
+sys 8 2048 token 0.06766828219999751 0.036826720299973206 0.11328758720001134 0.15005745600003592
+sys 8 4096 kivi 0.1277555017000168 0.07450574949998554 0.23256063349997474 0.3067534192000494
+sys 8 4096 token 0.13404638189999787 0.07438084689999869 0.23273990709999454 0.3068338657000368
+/kaggle/working/repo/task2_attn/mqar.py:250: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"[{name}] u{u} loss {float(loss):.3f} dev K{k} mixed {ev.get(f'K{k}_mixed', {}).get('acc', float('nan')):.3f} "
+[dense_K4_mixed_s6306] u500 loss 2.390 dev K4 mixed 0.233 near 0.253 far 0.254
+[dense_K4_mixed_s6306] u1000 loss 1.762 dev K4 mixed 0.253 near 0.246 far 0.260
+[dense_K4_mixed_s6306] u1500 loss 0.011 dev K4 mixed 0.996 near 0.996 far 0.998
+[dense_K4_mixed_s6306] u2000 loss 0.002 dev K4 mixed 1.000 near 1.000 far 1.000
+[dense_K4_mixed_s6306] u3000 loss 0.001 dev K4 mixed 1.000 near 1.000 far 1.000
+[dense_K4_mixed_s6306] u4500 loss 0.000 dev K4 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6306] u500 loss 3.691 dev K8 mixed 0.125 near 0.124 far 0.127
+[dense_K8_mixed_s6306] u1000 loss 2.567 dev K8 mixed 0.131 near 0.128 far 0.139
+[dense_K8_mixed_s6306] u1500 loss 0.007 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6306] u2000 loss 0.002 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6306] u3000 loss 0.001 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K8_mixed_s6306] u4500 loss 0.000 dev K8 mixed 1.000 near 1.000 far 1.000
+[dense_K16_mixed_s6306] u500 loss 4.027 dev K16 mixed 0.063 near 0.064 far 0.059
+[dense_K16_mixed_s6306] u1000 loss 3.679 dev K16 mixed 0.061 near 0.057 far 0.063
+[dense_K16_mixed_s6306] u1500 loss 3.487 dev K16 mixed 0.060 near 0.060 far 0.065
+[dense_K16_mixed_s6306] u2000 loss 3.345 dev K16 mixed 0.061 near 0.061 far 0.062
+[dense_K16_mixed_s6306] u3000 loss 3.070 dev K16 mixed 0.062 near 0.060 far 0.067
+[dense_K16_mixed_s6306] u4500 loss 0.133 dev K16 mixed 0.968 near 0.967 far 0.963
+[dense_K16_near_s6306] u500 loss 3.766 dev K16 mixed 0.060 near 0.073 far 0.064
+[dense_K16_near_s6306] u1000 loss 3.221 dev K16 mixed 0.055 near 0.092 far 0.043
+[dense_K16_near_s6306] u1500 loss 0.005 dev K16 mixed 0.996 near 1.000 far 0.994
+[dense_K16_near_s6306] u2000 loss 0.001 dev K16 mixed 0.997 near 1.000 far 0.995
+[dense_K16_near_s6306] u3000 loss 0.001 dev K16 mixed 0.999 near 1.000 far 0.996
+[dense_K16_near_s6306] u4500 loss 0.000 dev K16 mixed 0.999 near 1.000 far 0.998
+[window_K4_near_s6306] u500 loss 1.900 dev K4 mixed 0.080 near 0.266 far 0.014
+[window_K4_near_s6306] u1000 loss 0.022 dev K4 mixed 0.262 near 0.997 far 0.019
+[window_K4_near_s6306] u1500 loss 0.002 dev K4 mixed 0.260 near 0.999 far 0.015
+[window_K4_near_s6306] u2000 loss 0.002 dev K4 mixed 0.259 near 1.000 far 0.015
+[window_K4_near_s6306] u3000 loss 0.001 dev K4 mixed 0.259 near 1.000 far 0.019
+[window_K4_near_s6306] u4500 loss 0.000 dev K4 mixed 0.260 near 1.000 far 0.011
+[window_K8_near_s6306] u500 loss 2.907 dev K8 mixed 0.043 near 0.139 far 0.013
+[window_K8_near_s6306] u1000 loss 0.042 dev K8 mixed 0.238 near 0.998 far 0.018
+[window_K8_near_s6306] u1500 loss 0.002 dev K8 mixed 0.237 near 1.000 far 0.015
+[window_K8_near_s6306] u2000 loss 0.001 dev K8 mixed 0.237 near 1.000 far 0.016
+[window_K8_near_s6306] u3000 loss 0.000 dev K8 mixed 0.236 near 1.000 far 0.014
+[window_K8_near_s6306] u4500 loss 0.000 dev K8 mixed 0.235 near 1.000 far 0.015
+[window_K16_near_s6306] u500 loss 3.581 dev K16 mixed 0.028 near 0.083 far 0.014
+[window_K16_near_s6306] u1000 loss 0.300 dev K16 mixed 0.221 near 0.958 far 0.011
+[window_K16_near_s6306] u1500 loss 0.002 dev K16 mixed 0.233 near 1.000 far 0.013
+[window_K16_near_s6306] u2000 loss 0.001 dev K16 mixed 0.232 near 1.000 far 0.014
+[window_K16_near_s6306] u3000 loss 0.000 dev K16 mixed 0.233 near 1.000 far 0.014
+[window_K16_near_s6306] u4500 loss 0.000 dev K16 mixed 0.233 near 1.000 far 0.013
+[window_K16_mixed_s6306] u500 loss 4.176 dev K16 mixed 0.013 near 0.012 far 0.014
+[window_K16_mixed_s6306] u1000 loss 4.170 dev K16 mixed 0.024 near 0.047 far 0.016
+[window_K16_mixed_s6306] u1500 loss 4.095 dev K16 mixed 0.038 near 0.072 far 0.012
+[window_K16_mixed_s6306] u2000 loss 4.032 dev K16 mixed 0.041 near 0.073 far 0.015
+[window_K16_mixed_s6306] u3000 loss 3.967 dev K16 mixed 0.043 near 0.069 far 0.011
+[window_K16_mixed_s6306] u4500 loss 3.959 dev K16 mixed 0.039 near 0.068 far 0.014
+[linear_K4_mixed_s6306] u500 loss 4.157 dev K4 mixed 0.015 near 0.013 far 0.018
+[linear_K4_mixed_s6306] u1000 loss 1.748 dev K4 mixed 0.237 near 0.254 far 0.227
+[linear_K4_mixed_s6306] u1500 loss 1.538 dev K4 mixed 0.243 near 0.223 far 0.245
+[linear_K4_mixed_s6306] u2000 loss 1.494 dev K4 mixed 0.255 near 0.241 far 0.253
+[linear_K4_mixed_s6306] u3000 loss 1.446 dev K4 mixed 0.242 near 0.225 far 0.266
+[linear_K4_mixed_s6306] u4500 loss 1.395 dev K4 mixed 0.292 near 0.288 far 0.303
+[linear_K8_mixed_s6306] u500 loss 4.183 dev K8 mixed 0.017 near 0.019 far 0.017
+[linear_K8_mixed_s6306] u1000 loss 3.006 dev K8 mixed 0.136 near 0.124 far 0.124
+[linear_K8_mixed_s6306] u1500 loss 2.362 dev K8 mixed 0.116 near 0.120 far 0.122
+[linear_K8_mixed_s6306] u2000 loss 2.237 dev K8 mixed 0.117 near 0.126 far 0.120
+[linear_K8_mixed_s6306] u3000 loss 2.157 dev K8 mixed 0.128 near 0.123 far 0.132
+[linear_K8_mixed_s6306] u4500 loss 2.107 dev K8 mixed 0.132 near 0.125 far 0.127
+[linear_K16_mixed_s6306] u500 loss 4.175 dev K16 mixed 0.013 near 0.013 far 0.015
+[linear_K16_mixed_s6306] u1000 loss 4.155 dev K16 mixed 0.044 near 0.040 far 0.042
+[linear_K16_mixed_s6306] u1500 loss 3.380 dev K16 mixed 0.060 near 0.065 far 0.063
+[linear_K16_mixed_s6306] u2000 loss 3.088 dev K16 mixed 0.067 near 0.067 far 0.069
+[linear_K16_mixed_s6306] u3000 loss 2.879 dev K16 mixed 0.062 near 0.065 far 0.059
+[linear_K16_mixed_s6306] u4500 loss 2.829 dev K16 mixed 0.057 near 0.069 far 0.060
+[dilated_K4_mixed_s6306] u500 loss 4.157 dev K4 mixed 0.015 near 0.013 far 0.018
+[dilated_K4_mixed_s6306] u1000 loss 2.711 dev K4 mixed 0.270 near 0.263 far 0.247
+[dilated_K4_mixed_s6306] u1500 loss 1.941 dev K4 mixed 0.269 near 0.265 far 0.232
+[dilated_K4_mixed_s6306] u2000 loss 1.850 dev K4 mixed 0.256 near 0.272 far 0.244
+[dilated_K4_mixed_s6306] u3000 loss 1.642 dev K4 mixed 0.284 near 0.293 far 0.274
+[dilated_K4_mixed_s6306] u4500 loss 1.051 dev K4 mixed 0.586 near 0.773 far 0.542
+[dilated_K16_mixed_s6306] u500 loss 4.176 dev K16 mixed 0.013 near 0.013 far 0.014
+[dilated_K16_mixed_s6306] u1000 loss 4.066 dev K16 mixed 0.057 near 0.066 far 0.058
+[dilated_K16_mixed_s6306] u1500 loss 3.866 dev K16 mixed 0.066 near 0.073 far 0.055
+[dilated_K16_mixed_s6306] u2000 loss 3.723 dev K16 mixed 0.062 near 0.067 far 0.059
+[dilated_K16_mixed_s6306] u3000 loss 3.483 dev K16 mixed 0.068 near 0.066 far 0.061
+[dilated_K16_mixed_s6306] u4500 loss 3.283 dev K16 mixed 0.062 near 0.064 far 0.066
+[hybrid_K16_mixed_s6306] u500 loss 4.174 dev K16 mixed 0.015 near 0.012 far 0.018
+[hybrid_K16_mixed_s6306] u1000 loss 4.170 dev K16 mixed 0.017 near 0.016 far 0.018
+[hybrid_K16_mixed_s6306] u1500 loss 3.977 dev K16 mixed 0.061 near 0.063 far 0.061
+[hybrid_K16_mixed_s6306] u2000 loss 3.359 dev K16 mixed 0.064 near 0.069 far 0.059
+[hybrid_K16_mixed_s6306] u3000 loss 2.962 dev K16 mixed 0.061 near 0.063 far 0.069
+[hybrid_K16_mixed_s6306] u4500 loss 2.853 dev K16 mixed 0.064 near 0.062 far 0.062
+sweep {'T': 256, 'B': 8, 'H': 4, 'd': 32, 'op': 'dense_sdpa_causal', 'mean_s': 0.0002749388000665931, 'std_s': 9.11884197246509e-06, 'peak_extra_gb': 0.001048576}
+sweep {'T': 256, 'B': 8, 'H': 4, 'd': 32, 'op': 'window64_dense_bool_mask', 'mean_s': 0.0005776847999641177, 'std_s': 1.8299488782360827e-05, 'peak_extra_gb': 0.001376256}
+sweep {'T': 256, 'B': 8, 'H': 4, 'd': 32, 'op': 'dilated_dense_bool_mask', 'mean_s': 0.0007778823999160522, 'std_s': 4.190782773015578e-05, 'peak_extra_gb': 0.002359296}
+sweep {'T': 256, 'B': 8, 'H': 4, 'd': 32, 'op': 'linear_cumsum_prefix', 'mean_s': 0.0009914135999679274, 'std_s': 8.653382664571757e-06, 'peak_extra_gb': 0.069206016}
+sweep {'T': 256, 'B': 8, 'H': 4, 'd': 32, 'op': 'hybrid', 'mean_s': 0.001523375400029181, 'std_s': 2.8543716796168537e-05, 'peak_extra_gb': 0.070254592}
+sweep {'T': 1024, 'B': 8, 'H': 4, 'd': 32, 'op': 'dense_sdpa_causal', 'mean_s': 0.002718816400010837, 'std_s': 4.4417898017161086e-05, 'peak_extra_gb': 0.004194304}
+sweep {'T': 1024, 'B': 8, 'H': 4, 'd': 32, 'op': 'window64_dense_bool_mask', 'mean_s': 0.005356361400026799, 'std_s': 1.4699155243314141e-05, 'peak_extra_gb': 0.009437184}
+sweep {'T': 1024, 'B': 8, 'H': 4, 'd': 32, 'op': 'dilated_dense_bool_mask', 'mean_s': 0.005788431699966168, 'std_s': 1.4629025230526895e-05, 'peak_extra_gb': 0.025165824}
+sweep {'T': 1024, 'B': 8, 'H': 4, 'd': 32, 'op': 'linear_cumsum_prefix', 'mean_s': 0.0032956032999663875, 'std_s': 5.964074407099753e-05, 'peak_extra_gb': 0.276824064}
+sweep {'T': 1024, 'B': 8, 'H': 4, 'd': 32, 'op': 'hybrid', 'mean_s': 0.005763780199959001, 'std_s': 7.508710189939778e-05, 'peak_extra_gb': 0.281018368}
+sweep {'T': 4096, 'B': 8, 'H': 4, 'd': 32, 'op': 'dense_sdpa_causal', 'mean_s': 0.01865519689995381, 'std_s': 8.298211747525481e-05, 'peak_extra_gb': 0.016777216}
+sweep {'T': 4096, 'B': 8, 'H': 4, 'd': 32, 'op': 'window64_dense_bool_mask', 'mean_s': 0.04190432679997684, 'std_s': 0.0002923491035675827, 'peak_extra_gb': 0.100663296}
+sweep {'T': 4096, 'B': 8, 'H': 4, 'd': 32, 'op': 'dilated_dense_bool_mask', 'mean_s': 0.04744399650003288, 'std_s': 0.00027752438278761055, 'peak_extra_gb': 0.352321536}
+sweep {'T': 4096, 'B': 8, 'H': 4, 'd': 32, 'op': 'linear_cumsum_prefix', 'mean_s': 0.013293960400051218, 'std_s': 1.7527158535731696e-05, 'peak_extra_gb': 1.107296256}
+sweep {'T': 4096, 'B': 8, 'H': 4, 'd': 32, 'op': 'hybrid', 'mean_s': 0.055347389100006694, 'std_s': 0.00027348178125528286, 'peak_extra_gb': 1.124073472}
+sweep {'T': 8192, 'B': 8, 'H': 4, 'd': 32, 'op': 'dense_sdpa_causal', 'mean_s': 0.07237497759997495, 'std_s': 0.0002694239892442846, 'peak_extra_gb': 0.033554432}
+sweep {'T': 8192, 'B': 8, 'H': 4, 'd': 32, 'op': 'window64_dense_bool_mask', 'mean_s': 0.17093168330006847, 'std_s': 0.0002619934325000699, 'peak_extra_gb': 0.369098752}
+sweep {'T': 8192, 'B': 8, 'H': 4, 'd': 32, 'op': 'dilated_dense_bool_mask', 'mean_s': 0.19184789369996907, 'std_s': 0.00028269641177249087, 'peak_extra_gb': 1.375731712}
+sweep {'T': 8192, 'B': 8, 'H': 4, 'd': 32, 'op': 'linear_cumsum_prefix', 'mean_s': 0.02665837690005901, 'std_s': 7.407593683919648e-05, 'peak_extra_gb': 2.214592512}
+sweep {'T': 8192, 'B': 8, 'H': 4, 'd': 32, 'op': 'hybrid', 'mean_s': 0.19730089249992488, 'std_s': 0.00047059205020254924, 'peak_extra_gb': 2.248146944}

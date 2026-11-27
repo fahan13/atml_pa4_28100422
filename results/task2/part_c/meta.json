@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sink": 8,
+  "recent": 64,
+  "pool": 7,
+  "max_new": 16,
+  "index_bytes": 4,
+  "selection": "one shared position set for all layers and heads (scores summed over layers, heads and suffix queries, max-pooled with kernel 7); FP32 attention of suffix queries (post-RoPE) against cached keys",
+  "quant": "asymmetric min/max per group of 64, FP16 scale and FP16 offset (min), round-half-even codes, dequantised to FP16 for SDPA",
+  "answer_extractor": "first 5-digit run in the decoded greedy output",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "1",
+    "huggingface_hub": "0.36.2"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "B": 2,
+  "H": 4,
+  "d": 64,
+  "lengths": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "cuda_visible_devices": "0",
+    "huggingface_hub": "0.36.2"
+  },
+  "seed": 6304,
+  "reference": "dense FP32 attention (explicit scores) with autograd",
+  "tiled_note": "Python loops over 128x128 tiles with online softmax in FP32 accumulators; backward via autograd (stores per-tile intermediates); not a fused kernel",
+  "flash_float32": "unsupported: No available kernel. Aborting execution.",
+  "efficient_float32": "supported",
+  "math_float32": "supported",
+  "cudnn_float32": "unsupported: No available kernel. Aborting execution.",
+  "flash_float16": "unsupported: No available kernel. Aborting execution.",
+  "efficient_float16": "supported",
+  "math_float16": "supported",
+  "cudnn_float16": "unsupported: No available kernel. Aborting execution.",
+  "default_fp16_kernels": [
+    "fmha_cutlassF_f16_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::Params)"
+  ],
+  "default_fp32_kernels": [
+    "fmha_cutlassF_f32_aligned_64x64_rf_sm75(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm75, true, 64, 64, 64, true, true>::Params)"
+  ],
+  "flags": {
+    "flash_sdp_enabled": true,
+    "mem_efficient_sdp_enabled": true,
+    "math_sdp_enabled": true
+  },
+  "device_capability": [
+    7,
+    5
+  ]
+}

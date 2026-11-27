@@ -1,0 +1,45 @@
+{
+  "regenerated_invariant_checks": 9216,
+  "frozen_test_validated": 9216,
+  "frozen_dev_validated": 2304,
+  "test_matches_generator_first300": true,
+  "far_distance_range": [
+    128,
+    250
+  ],
+  "far_not_div4_frac": 0.74462890625,
+  "near_distance_range": [
+    3,
+    63
+  ],
+  "far_exactly_128_frac": 0.009033203125,
+  "train_test_disjoint": "split name is part of the per-example seed (train vs test vs development)",
+  "receptive_field_two_layer_W64": 126,
+  "T": 256,
+  "pairs_per_head": {
+    "dense": 32896,
+    "window64": 14368,
+    "dilated_stride4": 8320,
+    "hybrid_local47": 10951
+  },
+  "state": {
+    "dense_kv_cache_bytes_per_layer_T256": 262144,
+    "window64_buffer_bytes_per_layer": 65536,
+    "linear_state_bytes_per_layer": 16896,
+    "hybrid_bytes_per_layer": 65024,
+    "note": "FP32 elements. Hybrid local window 47 chosen so local buffer + linear state (47*64 + 1056 = 4064 floats/head) matches the W=64 window buffer (4096 floats/head) within 1%"
+  },
+  "accessible_per_query_mean": {
+    "dense": 128.5,
+    "window64": 56.125,
+    "dilated_heads": 32.5,
+    "dilated_model_union": 74.5
+  },
+  "params": {
+    "dense": 462592,
+    "window": 462592,
+    "linear": 462592,
+    "dilated": 462592,
+    "hybrid": 463624
+  }
+}
