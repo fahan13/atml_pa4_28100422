@@ -87,26 +87,37 @@ def part_b():
             c = read_jsonl(f)
             curves.append(([x["update"] for x in c], [x["loss"] for x in c]))
         col = COLORS[(4 if kind == "hybrid" else {4: 0, 8: 1, 16: 2}[k] + (3 if reg == "near" and kind == "dense" else 0)) % 8]
-        for j, (u, l) in enumerate(curves):
-            a.plot(u, l, color=col, alpha=0.8, lw=1, label=f"{kind} K={k} {reg}" if j == 0 else None)
+        ls = "--" if kind == "window" and reg == "mixed" else "-"
+        for u, l in curves:
+            a.plot(u, l, color=col, ls=ls, alpha=0.8, lw=1)
+    titles = {"dense": "dense (trained mixed)", "window": "window W64 (trained near)", "linear": "linear (trained mixed)",
+              "dilated": "dilated (trained mixed) + hybrid"}
     for name, a in groups.items():
-        a.set(xlabel="update", title=f"{name}" + (" (+ hybrid)" if name == "dilated" else ""))
-        a.legend(frameon=False, fontsize=7)
+        a.set(xlabel="update", title=titles[name])
     ax[0].set_ylabel("training loss (3 seeds)")
+    from matplotlib.lines import Line2D
+    key = [Line2D([], [], color=COLORS[0], label="K=4"), Line2D([], [], color=COLORS[1], label="K=8"),
+           Line2D([], [], color=COLORS[2], label="K=16"), Line2D([], [], color=COLORS[5], label="dense K=16 trained near"),
+           Line2D([], [], color=COLORS[2], ls="--", label="window K=16 trained mixed"), Line2D([], [], color=COLORS[4], label="hybrid K=16")]
+    fig.legend(handles=key, frameon=False, ncol=6, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     fig_save(fig, "t2b_learning_curves")
     bins = ["0-32", "32-64", "64-128", "128-256"]
     models = [("dense", 16, "mixed"), ("dense", 16, "near"), ("window", 16, "near"), ("linear", 16, "mixed"), ("dilated", 4, "mixed"), ("hybrid", 16, "mixed")]
-    fig, ax = plt.subplots(1, len(models), figsize=(16, 2.9))
-    for a, (kind, k, reg) in zip(ax, models):
+    fig, ax = plt.subplots(2, 3, figsize=(12, 5.6), sharex=True, sharey=True, constrained_layout=True)
+    for a, (kind, k, reg) in zip(ax.flat, models):
         fs = [load_json(f) for f in sorted(glob.glob(f"{Bp}/runs/{kind}_K{k}_{reg}_s*/final.json"))]
         M = np.array([[np.mean([f["test"].get(f"K{kk}_dist{b}", {"acc": np.nan})["acc"] for f in fs]) for b in bins] for kk in (4, 8, 16)])
         im = a.imshow(M, vmin=0, vmax=1, cmap="magma", aspect="auto")
         for i in range(3):
             for j in range(4):
                 a.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=8, color="w" if M[i, j] < 0.6 else "k")
-        a.set(xticks=range(4), xticklabels=bins, yticks=range(3), yticklabels=["K=4", "K=8", "K=16"], title=f"{kind}, trained K={k} {reg}")
-        a.tick_params(axis="x", labelsize=7)
-    fig.colorbar(im, ax=ax[-1])
+        a.set(xticks=range(4), xticklabels=bins, yticks=range(3), yticklabels=["K=4", "K=8", "K=16"], title=f"{kind} K{k} {reg}")
+        a.tick_params(axis="x", labelsize=8)
+    for a in ax[1]:
+        a.set_xlabel("key-query distance")
+    for a in ax[:, 0]:
+        a.set_ylabel("test K")
+    fig.colorbar(im, ax=ax, shrink=0.9, label="accuracy")
     fig_save(fig, "t2b_distance_load_heatmap")
     chk = load_json(f"{Bp}/generator_checks.json")
     sw = load_json(f"{Bp}/inference_sweep.json")
@@ -208,7 +219,8 @@ def part_c():
             m[c["fp16_kept"][p]] = 1
             a.imshow(m[None], aspect="auto", cmap="Greys", vmin=0, vmax=1, interpolation="nearest")
             a.axvspan(min(c["evidence_positions"]), max(c["evidence_positions"]), color="red", alpha=0.4)
-            a.set(yticks=[], ylabel=PN[p].split(" ")[0], title=f"{PN[p]}: '{c['generations'][p].strip()[:20]}'" if p == "sink_recent" else f"{PN[p]}: '{c['generations'][p].strip()[:20]}'")
+            a.set(yticks=[])
+            a.set_ylabel(f"{PN[p]}\noutput '{c['generations'][p].strip()[:20]}'", rotation=0, ha="right", va="center", fontsize=9)
         ax[-1].set_xlabel(f"context position ({c['id']}, gold {c['gold']}; red = evidence span; black = kept in FP16)")
         fig_save(fig, "t2c_selection_masks")
     return {"policies": js, "bootstrap": boot, "validation": [{k: v for k, v in x.items() if k not in ("hf_generate", "ours_full_cache")} for x in val["cases"]]}

@@ -5,7 +5,7 @@
       "prompt_id": "GSM8K-0000",
       "split": "math",
       "position": 41,
-      "prefix_tail": null,
+      "prefix_tail": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Determine how many eggs Janet",
       "prefix_tail_ids": [
         1249,
         8253,
@@ -81,7 +81,7 @@
       "prompt_id": "GSM8K-0002",
       "split": "math",
       "position": 128,
-      "prefix_tail": null,
+      "prefix_tail": " of orange drink is \\( \\frac{4}{3} \\times 10 = \\frac{40}{3} \\) liters.\n   - Therefore, the amount of water in the",
       "prefix_tail_ids": [
         315,
         18575,
@@ -157,7 +157,7 @@
       "prompt_id": "GSM8K-0006",
       "split": "math",
       "position": 32,
-      "prefix_tail": null,
+      "prefix_tail": "Given that out of the 200 Grade 5 students, 2/5 are boys, we can calculate the number of boys as follows:\n\n",
       "prefix_tail_ids": [
         22043,
         429,
@@ -224,7 +224,7 @@
       "prompt_id": "SHORT-familiar-0001",
       "split": "familiar",
       "position": 2,
-      "prefix_tail": null,
+      "prefix_tail": "The",
       "prefix_tail_ids": [
         785
       ],
@@ -261,7 +261,7 @@
       "prompt_id": "SHORT-familiar-0001",
       "split": "familiar",
       "position": 3,
-      "prefix_tail": null,
+      "prefix_tail": "The integer",
       "prefix_tail_ids": [
         785,
         7546
@@ -299,7 +299,7 @@
       "prompt_id": "SHORT-familiar-0002",
       "split": "familiar",
       "position": 4,
-      "prefix_tail": null,
+      "prefix_tail": "The destination code",
       "prefix_tail_ids": [
         785,
         9106,
@@ -338,7 +338,7 @@
       "prompt_id": "SHORT-shifted-0002",
       "split": "shifted",
       "position": 73,
-      "prefix_tail": null,
+      "prefix_tail": "` field. Here's how you can do it in Python:\n\n```python\nentry = \"Entry country_code=DE; timestamp=2021.\"\ncountry_code = entry.split('=')[1",
       "prefix_tail_ids": [
         63,
         2070,
@@ -414,7 +414,7 @@
       "prompt_id": "SHORT-shifted-0017",
       "split": "shifted",
       "position": 15,
-      "prefix_tail": null,
+      "prefix_tail": "Based on the provided entry, the two-letter country code for Canada is",
       "prefix_tail_ids": [
         28715,
         389,
@@ -464,7 +464,7 @@
       "prompt_id": "SHORT-shifted-0026",
       "split": "shifted",
       "position": 23,
-      "prefix_tail": null,
+      "prefix_tail": "To extract the two-letter country code from the given entry, we can use a simple string manipulation method or programming",
       "prefix_tail_ids": [
         1249,
         8649,

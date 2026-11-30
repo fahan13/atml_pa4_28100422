@@ -39,7 +39,7 @@ def distill():
         x = np.cumsum([r["tokens"] for r in u])
         y = np.array([r["kl_per_token"] for r in u])
         sm = np.convolve(y, np.ones(5) / 5, mode="same")
-        ax[0].plot(x, sm, color=COLORS[i], label=tag, ls="-" if tag.startswith("off") else "--")
+        ax[0].plot(x, sm, color=COLORS[i], label=tag, ls="--" if tag == "off_6305" else "-", lw=1.6 if tag.startswith("off") else 1, alpha=1 if tag.startswith("off") else 0.8)
         pres = read_jsonl(f"{T3}/distill/{tag}/presentations.jsonl")
         trunc = np.mean([p["termination"] == "cap" for p in pres if p["domain"] == "math"])
         T = s["timing"]
@@ -53,8 +53,8 @@ def distill():
     for i, tag in enumerate(["off_6304", "on_6304"]):
         pres = read_jsonl(f"{T3}/distill/{tag}/presentations.jsonl")
         ax[1].hist([p["response_len"] for p in pres if p["domain"] == "math"], bins=30, alpha=0.6, color=COLORS[i * 2], label=f"{tag} math responses")
-    ax[0].set(xlabel="teacher-scored tokens", ylabel="forward KL per token (5-update mean)", title="Distillation loss")
-    ax[0].legend(frameon=False)
+    ax[0].set(xlabel="teacher-scored tokens", ylabel="forward KL per token (5-update mean)", title="Distillation loss", ylim=(0.03, 0.40))
+    ax[0].legend(frameon=False, ncol=2, loc="upper center", fontsize=8, handlelength=2.5)
     ax[1].set(xlabel="response tokens (cap 192)", ylabel="count", title="Training response lengths")
     ax[1].legend(frameon=False)
     fig_save(fig, "t3_distill")
@@ -89,10 +89,11 @@ def align():
     ax[1].set(title="teacher bank, short familiar", xlabel="response position")
     ax[0].legend(frameon=False, fontsize=8)
     recs = read_jsonl(f"{T3}/align/records.jsonl.gz")
-    for i, b in enumerate(["teacher", "exact_spec_original_gamma4", "original_draft"]):
+    BN = {"teacher": "teacher", "exact_spec_original_gamma4": "exact spec $\\gamma$=4", "original_draft": "original draft"}
+    for i, b in enumerate(BN):
         ent = [r["target_entropy"] for r in recs if r["bank"] == b and r["draft"] == "original"]
-        ax[2].hist(ent, bins=40, histtype="step", density=True, color=COLORS[i], label=b, lw=1.5)
-    ax[2].set(xlabel="target next-token entropy at bank prefix", ylabel="density", title="Target vs speculative prefix statistics")
+        ax[2].hist(ent, bins=np.arange(0, max(ent) + 0.1, 0.1), histtype="step", density=True, color=COLORS[i], label=BN[b], lw=1.5)
+    ax[2].set(xlabel="target next-token entropy at bank prefix", ylabel="density", title="Target vs speculative prefix statistics", xlim=(0, 2.5))
     ax[2].legend(frameon=False, fontsize=8)
     fig_save(fig, "t3_alignment")
     cons = {}
@@ -175,19 +176,31 @@ def spec():
             o = np.array([np.mean(xo[p]) for p in pr])
             boot[f"{d}-original_g{g}"] = paired_boot(lambda i: a[i].mean() - o[i].mean(), len(pr))
     write_table("t3_spec_boot", ["Difference in per-prompt acceptance (acc/prop)", "point [95\\% CI]"], [[k.replace("_", r"\_"), fmt_ci(v, 3)] for k, v in boot.items()], colspec="lr")
-    fig, ax = plt.subplots(1, 2, figsize=(10, 3.3))
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
     for i, d in enumerate(DRAFTS):
         for g, mk in ((2, "o"), (4, "s")):
             j = js[f"{d}_g{g}"]
-            ax[0].scatter(j["exp_accept_teacher_bank"], j["acc_over_prop"], color=COLORS[i], marker=mk, label=f"{DN[d]}" if g == 2 else None)
+            ax[0].scatter(j["exp_accept_teacher_bank"], j["acc_over_exam"], color=COLORS[i], marker=mk)
+            ax[0].scatter(j["exp_accept_teacher_bank"], j["acc_over_prop"], color=COLORS[i], marker=mk, facecolors="none")
             ax[1].scatter(j["pred_speedup"], j["speedup"]["point"], color=COLORS[i], marker=mk, facecolors="none")
             ax[1].scatter(j["pred_speedup_measured_tpr"], j["speedup"]["point"], color=COLORS[i], marker=mk)
-    lim = [0.6, 0.9]
+    from matplotlib.lines import Line2D
+    lim = [0.6, 0.95]
     ax[0].plot(lim, lim, "k:", lw=0.8)
-    ax[0].set(xlabel="expected acceptance 1$-$TV (teacher bank)", ylabel="measured accepted/proposed", title="Predicted vs measured acceptance (o: $\\gamma$=2, s: $\\gamma$=4)")
-    ax[0].legend(frameon=False, fontsize=8)
+    ax[0].set(xlabel="expected acceptance 1$-$TV (teacher bank)", ylabel="measured acceptance rate", title="Predicted vs measured acceptance")
+    ax[0].legend(handles=[Line2D([], [], ls="", marker="o", color=COLORS[i], label=DN[d]) for i, d in enumerate(DRAFTS)] +
+                 [Line2D([], [], ls="", marker="o", color="k", mfc="none", label="$\\gamma$=2"),
+                  Line2D([], [], ls="", marker="s", color="k", mfc="none", label="$\\gamma$=4"),
+                  Line2D([], [], ls="", marker="o", color="k", label="filled: acc/examined"),
+                  Line2D([], [], ls="", marker="o", color="k", mfc="none", label="open: acc/proposed")],
+                 frameon=False, fontsize=7.5, loc="upper left", ncol=2)
     ax[1].plot([0.6, 1.0], [0.6, 1.0], "k:", lw=0.8)
-    ax[1].set(xlabel="analytical speedup from measured $\\alpha$, c, v", ylabel="measured tok/s ratio", title="Predicted vs measured speedup (open: iid $\\alpha$; filled: measured tokens/round)")
+    ax[1].set(xlabel="analytical speedup from measured $\\alpha$, c, v", ylabel="measured tok/s ratio", title="Predicted vs measured speedup")
+    ax[1].legend(handles=[Line2D([], [], ls="", marker="o", color="k", mfc="none", label="$\\gamma$=2"),
+                          Line2D([], [], ls="", marker="s", color="k", mfc="none", label="$\\gamma$=4"),
+                          Line2D([], [], ls="", marker="o", color="k", mfc="none", label="open: iid $\\alpha$"),
+                          Line2D([], [], ls="", marker="o", color="k", label="filled: measured tokens/round")],
+                 frameon=False, fontsize=7.5, loc="upper left")
     fig_save(fig, "t3_spec_predicted")
     f64 = read_jsonl(f"{T3}/spec/fixed64_runs.jsonl")
     um = read_jsonl(f"{T3}/spec/unmerged_runs.jsonl")

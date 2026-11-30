@@ -25,13 +25,18 @@ def fig_save(fig, name):
     plt.close(fig)
 
 
+def esc(x):
+    s = str(x)
+    return s if "\\%" in s else s.replace("%", r"\%")
+
+
 def write_table(name, header, rows, caption=None, colspec=None):
     p = repo_path(f"report/tables/{name}.tex")
     p.parent.mkdir(parents=True, exist_ok=True)
     colspec = colspec or ("l" + "r" * (len(header) - 1))
     lines = [r"\begin{tabular}{" + colspec + "}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
     for r in rows:
-        lines.append(r"\midrule" if r == "MID" else " & ".join(str(x) for x in r) + r" \\")
+        lines.append(r"\midrule" if r == "MID" else " & ".join(esc(x) for x in r) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     p.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

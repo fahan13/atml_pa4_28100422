@@ -141,17 +141,59 @@ def main():
     ax[1].set(xscale="log", yscale="log", xlabel="calibration relative output error (size-weighted)", ylabel="WikiText-2 PPL (log)",
               title="Calibration error vs held-out quality")
     fig_save(fig, "t1_quality_storage")
+    fig, ax = plt.subplots(2, 3, figsize=(13, 6.4), gridspec_kw={"width_ratios": [1.15, 1, 1]})
+    z = lambda v: (np.array(v) - min(v)) / (max(v) - min(v))
+    for i, s in enumerate((50, 75)):
+        ax[0, 0].plot(L, z(sel[s]["sensitivity"]["block_dnll"]), "-o", ms=3, color=COLORS[i], label=f"block $\\Delta$NLL probe ({s}%)")
+    ax[0, 0].plot(L, z(sel[50]["sensitivity"]["owl_lod"]), "--", color="k", label="OWL outlier ratio")
+    ax[0, 0].set(xlabel="block", ylabel="normalised sensitivity", title="(a) P3 sensitivity")
+    ax[0, 0].legend(frameon=False, loc="upper center")
+    for i, s in enumerate((50, 75)):
+        ax[0, 1].plot(L, sel[s]["block_sparsity"], "-o", ms=3, color=COLORS[i], label=f"{s}% (OWL, $\\lambda$={sel[s]['lambda']})")
+        ax[0, 1].axhline(s / 100, color=COLORS[i], lw=0.8, ls=":")
+    ax[0, 1].set(xlabel="block", ylabel="block sparsity", title="(b) P3 selected sparsity")
+    ax[0, 1].legend(frameon=False, loc="lower right")
+    lab = {"mag_s50", "mag_s75", "wanda_s75", "p3_s75", "awq_b8", "wanda_s25"}
+    for n in ORDER:
+        j = js[n]
+        if "calib_rel_err_wmean" not in j:
+            continue
+        mk = "o" if n.startswith(("mag", "wanda", "p3")) else "s"
+        col = COLORS[0] if n.startswith("mag") else COLORS[1] if n.startswith("wanda") else COLORS[2] if n.startswith("p3") else \
+            COLORS[3] if n.startswith("q1") else COLORS[4] if n.startswith("awq") else COLORS[6]
+        ax[0, 2].scatter(j["calib_rel_err_wmean"], j["wiki"], marker=mk, color=col, s=30)
+        if n in lab:
+            ax[0, 2].annotate(n, (j["calib_rel_err_wmean"], j["wiki"]), fontsize=7.5, xytext=(3, 2), textcoords="offset points")
+    ax[0, 2].set(xscale="log", yscale="log", xlabel="calibration layer-output error", ylabel="WikiText-2 PPL", title="(c) Calibration error vs held-out PPL")
+    from matplotlib.lines import Line2D
+    key = [("magnitude", "o", COLORS[0]), ("Wanda", "o", COLORS[1]), ("P3", "o", COLORS[2]),
+           ("RTN", "s", COLORS[3]), ("AWQ", "s", COLORS[4]), ("Q3", "s", COLORS[6])]
+    ax[0, 2].legend(handles=[Line2D([], [], ls="", marker=m, color=c, label=l) for l, m, c in key], frameon=False, fontsize=8,
+                    ncol=2, loc="upper left")
+    for i, b in enumerate(["2", "3", "4", "8"]):
+        ax[1, 0].semilogy(L, np.maximum(np.array(dn[b]), 1e-4), "-o", ms=3, color=COLORS[i], label=f"{b}-bit")
+    ax[1, 0].set(xlabel="block", ylabel="block $\\Delta$NLL", title="(d) Q3 sensitivity (single-block AWQ)", ylim=(5e-5, 2))
+    ax[1, 0].legend(frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.0))
+    for k, b in enumerate((4, 3)):
+        M = np.array([[bl[g] if isinstance(bl, dict) else bl for g in G] for bl in q[b]["bits"]]).T
+        im = ax[1, 1 + k].imshow(M, aspect="auto", cmap="viridis", vmin=2, vmax=8)
+        ax[1, 1 + k].set(yticks=range(4), yticklabels=G, xlabel="block", title=f"({'ef'[k]}) Q3 bits, INT{b} budget")
+    fig.colorbar(im, ax=ax[1, 2], label="bits")
+    fig.tight_layout()
+    fig_save(fig, "t1_main")
     dg = load_json(f"{R}/selection/p3_diagnostics.json")["per_projection"]
     projs = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.3))
     for i, s in enumerate((25, 50, 75)):
         ax[0].bar(np.arange(7) + (i - 1) * 0.27, [np.mean([r[f"overlap_s{s}"] for r in dg if r["proj"] == p]) for p in projs], 0.27,
                   color=COLORS[i], label=f"{s}% sparsity")
-    ax[0].set(xticks=range(7), xticklabels=[p.replace("_proj", "") for p in projs], ylabel="mask overlap", title="Magnitude vs Wanda pruned-set overlap")
-    ax[0].legend(frameon=False)
-    for i, p in enumerate(projs):
-        ax[1].plot(L, [r["colnorm_max_over_median"] for r in dg if r["proj"] == p], label=p.replace("_proj", ""), color=COLORS[i % 8])
-    ax[1].set(yscale="log", xlabel="block", ylabel="max / median $\\|X_j\\|_2$", title="Input-channel outliers")
+    ax[0].set(xticks=range(7), xticklabels=[p.replace("_proj", "") for p in projs], ylabel="mask overlap", ylim=(0.75, 1.0))
+    ax[0].set_title("Magnitude vs Wanda pruned-set overlap", pad=22)
+    ax[0].legend(frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=8)
+    for i, (g, lb) in enumerate((("qkv", "q/k/v input"), ("o", "o input"), ("gateup", "gate/up input"), ("down", "down input"))):
+        p = next(p for p in projs if PROJ_GROUP[p] == g)
+        ax[1].plot(L, [r["colnorm_max_over_median"] for r in dg if r["proj"] == p], label=lb, color=COLORS[i])
+    ax[1].set(yscale="log", xlabel="block", ylabel="max / median $\\|X_j\\|_2$", title="Input-channel outliers (per input group)")
     ax[1].legend(frameon=False, ncol=2)
     fig_save(fig, "t1_wanda_vs_magnitude")
     show = ["baseline", "mag_s50", "wanda_s50", "p3_s50", "wanda_24", "q1_b3", "awq_b3"]
